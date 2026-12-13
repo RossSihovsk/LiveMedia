@@ -42,6 +42,9 @@
     <string name="setting_hide_on_pause_1min_desc">प्लेबैक पॉज़ होने के 1 मिनट बाद सूचना हटाएं</string>
     <string name="setting_hide_on_other_live_update">अन्य लाइव अपडेट पर छिपाएं</string>
     <string name="setting_hide_on_other_live_update_desc">यदि किसी अन्य ऐप में सक्रिय लाइव अपडेट सूचना है तो सूचना छिपाएं।</string>
+    <string name="setting_replace_prev_with_device_switcher">ऑडियो आउटपुट बटन</string>
+    <string name="setting_replace_prev_with_device_switcher_desc">डिवाइस पिकर खोलने के लिए पिछले ट्रैक बटन को आउटपुट बटन से बदलें।</string>
+    <string name="action_output">आउटपुट</string>
 
     <!-- Status Bar Pill Options -->
     <string name="pill_option_title">गाने का शीर्षक</string>

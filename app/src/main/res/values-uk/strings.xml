@@ -76,5 +76,8 @@
     <string name="setting_hide_on_pause_1min_desc">Приховувати сповіщення через 1 хвилину після паузи</string>
     <string name="setting_hide_on_other_live_update">Приховати при іншому Live Update</string>
     <string name="setting_hide_on_other_live_update_desc">Приховувати сповіщення, якщо інший додаток має активне сповіщення Live Update.</string>
+    <string name="setting_replace_prev_with_device_switcher">Кнопка виводу аудіо</string>
+    <string name="setting_replace_prev_with_device_switcher_desc">Замінити кнопку попереднього треку на кнопку Вивід для вибору пристрою.</string>
+    <string name="action_output">Вивід</string>
 </resources>
 

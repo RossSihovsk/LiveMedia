@@ -2,6 +2,7 @@ package com.ross.livemedia.media
 
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
@@ -95,12 +96,37 @@ class MediaStateManager(
         // Ensure we have the latest valid controller before attempting to control it
         maybeUpdateMediaController()
 
+        if (action == ACTION_OPEN_MEDIA_OUTPUT) {
+            launchMediaOutputDialog()
+            return
+        }
+
         activeMediaController?.transportControls?.let { controls ->
             when (action) {
                 ACTION_PLAY_PAUSE -> if (activeMediaController?.playbackState?.state == PlaybackState.STATE_PLAYING) controls.pause() else controls.play()
                 ACTION_SKIP_TO_NEXT -> controls.skipToNext()
                 ACTION_SKIP_TO_PREVIOUS -> controls.skipToPrevious()
             }
+        }
+    }
+
+    private fun launchMediaOutputDialog() {
+        val activePkg = activeMediaController?.packageName ?: context.packageName
+        val token = activeMediaController?.sessionToken
+
+        val broadcastIntent = Intent(ACTION_SYSTEMUI_MEDIA_OUTPUT).apply {
+            setPackage(PACKAGE_SYSTEMUI)
+            putExtra(EXTRA_PACKAGE_NAME, activePkg)
+            if (token != null) {
+                putExtra(EXTRA_MEDIA_SESSION_TOKEN, token)
+            }
+        }
+
+        try {
+            context.sendBroadcast(broadcastIntent)
+            logger.info("Sent LAUNCH_MEDIA_OUTPUT_DIALOG broadcast to SystemUI")
+        } catch (e: Exception) {
+            logger.e("Failed sendBroadcast LAUNCH_MEDIA_OUTPUT_DIALOG", e)
         }
     }
 
@@ -146,8 +172,16 @@ class MediaStateManager(
         const val ACTION_PLAY_PAUSE = "com.ross.livemedia.ACTION_PLAY_PAUSE"
         const val ACTION_SKIP_TO_NEXT = "com.ross.livemedia.ACTION_SKIP_TO_NEXT"
         const val ACTION_SKIP_TO_PREVIOUS = "com.ross.livemedia.ACTION_SKIP_TO_PREVIOUS"
+        const val ACTION_OPEN_MEDIA_OUTPUT = "com.ross.livemedia.ACTION_OPEN_MEDIA_OUTPUT"
         const val REQUEST_CODE_PLAY_PAUSE = 100
         const val REQUEST_CODE_NEXT = 101
         const val REQUEST_CODE_PREVIOUS = 102
+        const val REQUEST_CODE_MEDIA_OUTPUT = 103
+
+        private const val ACTION_SYSTEMUI_MEDIA_OUTPUT =
+            "com.android.systemui.action.LAUNCH_MEDIA_OUTPUT_DIALOG"
+        private const val PACKAGE_SYSTEMUI = "com.android.systemui"
+        private const val EXTRA_PACKAGE_NAME = "package_name"
+        private const val EXTRA_MEDIA_SESSION_TOKEN = "key_media_session_token"
     }
 }

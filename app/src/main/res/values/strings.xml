@@ -21,6 +21,9 @@
     
     <string name="setting_show_action_buttons">Show Action Buttons</string>
     <string name="setting_show_action_buttons_desc">Include controls like Play/Pause, Next, and Previous.</string>
+    <string name="setting_replace_prev_with_device_switcher">Audio output button</string>
+    <string name="setting_replace_prev_with_device_switcher_desc">Replace previous track button with an Output button to open the device picker.</string>
+    <string name="action_output">Output</string>
     
     <string name="setting_show_progress">Show Progress</string>
     <string name="setting_show_progress_desc">Show song progress</string>

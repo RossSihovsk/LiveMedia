@@ -42,6 +42,9 @@
     <string name="setting_hide_on_pause_1min_desc">Benachrichtigung 1 Minute nach dem Pausieren der Wiedergabe ausblenden</string>
     <string name="setting_hide_on_other_live_update">Bei anderem Live Update ausblenden</string>
     <string name="setting_hide_on_other_live_update_desc">Benachrichtigung ausblenden, wenn eine andere App eine aktive Live-Update-Benachrichtigung hat.</string>
+    <string name="setting_replace_prev_with_device_switcher">Audioausgabe-Schaltfläche</string>
+    <string name="setting_replace_prev_with_device_switcher_desc">Schaltfläche für vorherigen Titel durch Ausgabe-Schaltfläche für die Geräteauswahl ersetzen.</string>
+    <string name="action_output">Ausgabe</string>
 
     <!-- Status Bar Pill Options -->
     <string name="pill_option_title">Songtitel</string>

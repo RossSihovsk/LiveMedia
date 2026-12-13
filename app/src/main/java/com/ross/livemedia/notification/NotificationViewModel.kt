@@ -8,6 +8,7 @@ import android.graphics.Bitmap
 import android.service.notification.StatusBarNotification
 import androidx.core.app.NotificationCompat
 import com.bumptech.glide.Glide
+import com.ross.livemedia.R
 import com.ross.livemedia.lockscreen.LockScreenManager
 import com.ross.livemedia.media.MediaStateManager
 import com.ross.livemedia.media.MusicProvider
@@ -153,6 +154,7 @@ class NotificationViewModel(
 
     fun onTransportControlAction(action: String?) {
         mediaStateManager.handleTransportControl(action)
+        if (action == MediaStateManager.ACTION_OPEN_MEDIA_OUTPUT) return
         mediaStateManager.getUpdatedMusicState()?.let {
             updateNotification(it, isEvent = true)
         }
@@ -352,7 +354,11 @@ class NotificationViewModel(
         }
 
         if (storageHelper.showActionButtons) {
-            notification.addAction(prevMusicAction)
+            if (storageHelper.replacePrevWithDeviceSwitcher) {
+                notification.addAction(createOutputAction())
+            } else {
+                notification.addAction(prevMusicAction)
+            }
             notification.addAction(if (musicState.isPlaying) playMusicAction else pauseMusicAction)
             notification.addAction(nextMusicAction)
         }
@@ -382,6 +388,18 @@ class NotificationViewModel(
             MediaStateManager.ACTION_PLAY_PAUSE,
             MediaStateManager.REQUEST_CODE_PLAY_PAUSE,
             getApplication(),
+            MediaNotificationListenerService::class.java
+        )
+    }
+
+    private fun createOutputAction(): NotificationCompat.Action {
+        val app = getApplication<Application>()
+        return createAction(
+            R.drawable.ic_cast,
+            app.getString(R.string.action_output),
+            MediaStateManager.ACTION_OPEN_MEDIA_OUTPUT,
+            MediaStateManager.REQUEST_CODE_MEDIA_OUTPUT,
+            app,
             MediaNotificationListenerService::class.java
         )
     }

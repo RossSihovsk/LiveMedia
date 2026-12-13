@@ -56,6 +56,7 @@ fun SettingsScreen(
     val showArtistName = remember { mutableStateOf(storageHelper.showArtistName) }
     val showAlbumName = remember { mutableStateOf(storageHelper.showAlbumName) }
     val showActionButtons = remember { mutableStateOf(storageHelper.showActionButtons) }
+    val replacePrevWithDeviceSwitcher = remember { mutableStateOf(storageHelper.replacePrevWithDeviceSwitcher) }
     val showProgress = remember { mutableStateOf(storageHelper.showProgress) }
     val showMusicProvider = remember { mutableStateOf(storageHelper.showMusicProvider) }
     val showTimestamp = remember { mutableStateOf(storageHelper.showTimestamp) }
@@ -124,6 +125,19 @@ fun SettingsScreen(
                 checkedState = showActionButtons,
                 onCheckedChange = { storageHelper.showActionButtons = it }
             )
+
+            AnimatedVisibility(
+                visible = showActionButtons.value,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                SettingToggle(
+                    label = stringResource(R.string.setting_replace_prev_with_device_switcher),
+                    description = stringResource(R.string.setting_replace_prev_with_device_switcher_desc),
+                    checkedState = replacePrevWithDeviceSwitcher,
+                    onCheckedChange = { storageHelper.replacePrevWithDeviceSwitcher = it }
+                )
+            }
 
             SettingToggle(
                 label = stringResource(R.string.setting_show_progress),

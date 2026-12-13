@@ -32,6 +32,10 @@ class StorageHelper(context: Context) {
         get() = preferences.getBoolean(KEY_SHOW_ACTION_BUTTONS, DEFAULT_VALUE)
         set(value) = preferences.edit { putBoolean(KEY_SHOW_ACTION_BUTTONS, value) }
 
+    var replacePrevWithDeviceSwitcher: Boolean
+        get() = preferences.getBoolean(KEY_REPLACE_PREV_WITH_DEVICE_SWITCHER, false)
+        set(value) = preferences.edit { putBoolean(KEY_REPLACE_PREV_WITH_DEVICE_SWITCHER, value) }
+
     var showProgress: Boolean
         get() = preferences.getBoolean(KEY_SHOW_PROGRESS, DEFAULT_VALUE)
         set(value) = preferences.edit { putBoolean(KEY_SHOW_PROGRESS, value) }
@@ -111,6 +115,7 @@ class StorageHelper(context: Context) {
         private const val KEY_SHOW_ARTIST_NAME = "show_artist_name"
         private const val KEY_SHOW_ALBUM_NAME = "show_album_name"
         private const val KEY_SHOW_ACTION_BUTTONS = "show_action_buttons"
+        private const val KEY_REPLACE_PREV_WITH_DEVICE_SWITCHER = "replace_prev_with_device_switcher"
         private const val KEY_SHOW_PROGRESS = "show_progress"
         private const val KEY_SHOW_TIMESTAMP = "show_song_timestamp"
         private const val KEY_SHOW_MUSIC_PROVIDER_NAME = "show_music_provider"

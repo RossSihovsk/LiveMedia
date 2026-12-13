@@ -42,6 +42,9 @@
     <string name="setting_hide_on_pause_1min_desc">Ocultar la notificación 1 minuto después de pausar la reproducción</string>
     <string name="setting_hide_on_other_live_update">Ocultar si hay otro Live Update</string>
     <string name="setting_hide_on_other_live_update_desc">Ocultar la notificación si otra aplicación tiene una notificación de Live Update activa.</string>
+    <string name="setting_replace_prev_with_device_switcher">Botón de salida de audio</string>
+    <string name="setting_replace_prev_with_device_switcher_desc">Reemplazar el botón de pista anterior por el botón Salida para abrir el selector de dispositivos.</string>
+    <string name="action_output">Salida</string>
 
     <!-- Status Bar Pill Options -->
     <string name="pill_option_title">Título de la canción</string>

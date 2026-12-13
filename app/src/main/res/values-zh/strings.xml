@@ -42,6 +42,9 @@
     <string name="setting_hide_on_pause_1min_desc">暂停播放1分钟后消除通知</string>
     <string name="setting_hide_on_other_live_update">存在其他实时更新时隐藏</string>
     <string name="setting_hide_on_other_live_update_desc">如果其他应用具有活跃的实时更新通知，则隐藏通知。</string>
+    <string name="setting_replace_prev_with_device_switcher">音频输出按钮</string>
+    <string name="setting_replace_prev_with_device_switcher_desc">将上一首按钮替换为用于打开设备选择器的“输出”按钮。</string>
+    <string name="action_output">输出</string>
 
     <!-- Status Bar Pill Options -->
     <string name="pill_option_title">歌曲标题</string>

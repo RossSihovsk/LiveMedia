@@ -77,4 +77,7 @@
     <string name="setting_hide_on_pause_1min_desc">Tutup notifikasi 1 menit setelah pemutaran dijeda</string>
     <string name="setting_hide_on_other_live_update">Sembunyikan saat ada Pembaruan Langsung lainnya</string>
     <string name="setting_hide_on_other_live_update_desc">Sembunyikan notifikasi jika aplikasi lain memiliki notifikasi Pembaruan Langsung yang aktif.</string>
+    <string name="setting_replace_prev_with_device_switcher">Tombol output audio</string>
+    <string name="setting_replace_prev_with_device_switcher_desc">Ganti tombol lagu sebelumnya dengan tombol Output untuk membuka pemilih perangkat.</string>
+    <string name="action_output">Output</string>
 </resources>
