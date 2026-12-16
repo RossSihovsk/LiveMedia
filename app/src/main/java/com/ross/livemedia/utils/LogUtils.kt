@@ -1,11 +1,14 @@
 package com.ross.livemedia.utils
 
 import android.util.Log
+import com.ross.livemedia.BuildConfig
 
 class Logger(private val tag: String) {
 
     fun info(message: String) {
-        Log.i(tag, message)
+        if (BuildConfig.DEBUG) {
+            Log.i(tag, message)
+        }
     }
 
     fun e(message: String, throwable: Throwable? = null) {

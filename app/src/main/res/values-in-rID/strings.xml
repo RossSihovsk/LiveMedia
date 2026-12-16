@@ -80,4 +80,32 @@
     <string name="setting_replace_prev_with_device_switcher">Tombol output audio</string>
     <string name="setting_replace_prev_with_device_switcher_desc">Ganti tombol lagu sebelumnya dengan tombol Output untuk membuka pemilih perangkat.</string>
     <string name="action_output">Output</string>
+
+    <!-- Additional UI and notification strings -->
+    <string name="accessibility_service_label">Layanan Aksesibilitas LiveMedia</string>
+    <string name="action_fast_forward">Maju cepat</string>
+    <string name="action_next">Berikutnya</string>
+    <string name="action_pause">Jeda</string>
+    <string name="action_play">Putar</string>
+    <string name="action_previous">Sebelumnya</string>
+    <string name="action_rewind">Mundur</string>
+    <string name="app_selection_search_hint">Telusuri aplikasi...</string>
+    <string name="back">Kembali</string>
+    <string name="search">Telusuri</string>
+    <string name="channel_media_live_updates">Pembaruan Media Langsung</string>
+    <string name="live_preview">Pratinjau langsung</string>
+    <string name="static_preview">Pratinjau statis</string>
+    <string name="notification_listener_label">Layanan Pembaruan Media Langsung</string>
+    <string name="permission_granted">Diizinkan</string>
+    <string name="permission_optional">Opsional</string>
+    <string name="permission_promoted_button">Izinkan Pembaruan Langsung</string>
+    <string name="permission_promoted_desc">Izinkan LiveMedia menampilkan notifikasi media di status bar dan panel notifikasi.</string>
+    <string name="permission_promoted_title">Izin Pembaruan Langsung diperlukan</string>
+    <string name="permission_setup_desc">Berikan akses untuk mengaktifkan notifikasi media dan deteksi panel setelan cepat opsional.</string>
+    <string name="permission_setup_title">Siapkan LiveMedia</string>
+    <string name="preview_album_cover_description">Sampul album %1$s</string>
+    <string name="section_visibility">Visibilitas</string>
+    <string name="start_music_to_see_live_preview">Putar musik untuk melihat pratinjau langsung</string>
+    <string name="unknown_app">Aplikasi tidak dikenal</string>
+    <string name="unknown_title">Judul tidak dikenal</string>
 </resources>

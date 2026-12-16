@@ -1,26 +1,38 @@
 package com.ross.livemedia.ui.screen
 
+import android.content.SharedPreferences
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -30,22 +42,35 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.ross.livemedia.R
 import com.ross.livemedia.storage.HideOnPauseOption
 import com.ross.livemedia.storage.PillContent
+import com.ross.livemedia.storage.SettingsSnapshot
 import com.ross.livemedia.storage.StorageHelper
-import androidx.compose.material.icons.filled.KeyboardArrowRight
+import com.ross.livemedia.notification.NotificationPreviewState
+import com.ross.livemedia.notification.NotificationPreviewTrack
+import com.ross.livemedia.utils.formatTime
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 
 @Composable
+@OptIn(ExperimentalFoundationApi::class)
 fun SettingsScreen(
     storageHelper: StorageHelper,
     hasAccessibilityPermission: Boolean,
@@ -68,27 +93,72 @@ fun SettingsScreen(
     val hideOnPauseOption = remember { mutableStateOf(storageHelper.hideOnPauseOption) }
     val hideNotificationOnOtherLiveUpdate =
         remember { mutableStateOf(storageHelper.hideNotificationOnOtherLiveUpdate) }
+    var previewSnapshot by remember { mutableStateOf(storageHelper.readSnapshot()) }
+    val activeTrack = NotificationPreviewState.track.collectAsState().value
+
+    DisposableEffect(storageHelper) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+            previewSnapshot = storageHelper.readSnapshot()
+        }
+        storageHelper.registerListener(listener)
+        onDispose { storageHelper.unregisterListener(listener) }
+    }
 
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = Color(0xFF121212) // Dark background color
     ) {
-        Column(
+        LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
                 .navigationBarsPadding()
-                .padding(horizontal = 24.dp)
-                .verticalScroll(rememberScrollState()),
+                .padding(horizontal = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                text = stringResource(R.string.settings_title),
-                color = Color.White,
-                fontSize = 28.sp,
-                style = MaterialTheme.typography.headlineLarge,
-                modifier = Modifier.padding(top = 24.dp, bottom = 24.dp)
-            )
+            item {
+                Text(
+                    text = stringResource(R.string.settings_title),
+                    color = Color.White,
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.padding(top = 12.dp, bottom = 12.dp)
+                )
+            }
+
+            stickyHeader {
+                LivePreviewCard(
+                    snapshot = previewSnapshot,
+                    track = activeTrack?.takeIf { it.isPlaying }
+                )
+            }
+
+            item {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                if (activeTrack?.isPlaying != true) {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp)
+                            .padding(top = 8.dp, bottom = 20.dp),
+                        shape = RoundedCornerShape(18.dp),
+                        color = Color(0xFF252527)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.start_music_to_see_live_preview),
+                            color = Color(0xFFE6E1E5),
+                            style = MaterialTheme.typography.bodySmall,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 12.dp)
+                        )
+                    }
+                } else {
+                    Spacer(modifier = Modifier.padding(top = 16.dp))
+                }
 
             SectionHeader(stringResource(R.string.section_notification_body))
 
@@ -98,6 +168,7 @@ fun SettingsScreen(
                 color = Color(0xFF333333)
             )
 
+            ExpressiveSettingsGroup {
             SettingToggle(
                 label = stringResource(R.string.setting_show_album_art),
                 description = stringResource(R.string.setting_show_album_art_desc),
@@ -159,7 +230,10 @@ fun SettingsScreen(
                 checkedState = showTimestamp,
                 onCheckedChange = { storageHelper.showTimestamp = it }
             )
+            }
 
+            SectionHeader(stringResource(R.string.section_visibility))
+            ExpressiveSettingsGroup {
             SettingToggle(
                 label = stringResource(R.string.setting_hide_on_qs),
                 description = stringResource(R.string.setting_hide_on_qs_desc),
@@ -230,10 +304,11 @@ fun SettingsScreen(
                     storageHelper.hideNotificationOnOtherLiveUpdate = isChecked
                 }
             )
+            }
 
-            Spacer(modifier = Modifier.padding(top = 24.dp))
             SectionHeader(stringResource(R.string.section_status_bar_pill))
 
+            ExpressiveSettingsGroup {
             PillContentOption(
                 label = stringResource(R.string.pill_option_title),
                 description = stringResource(R.string.pill_option_title_desc),
@@ -270,7 +345,7 @@ fun SettingsScreen(
                     storageHelper.pillContent = PillContent.REMAINING
                 }
             )
-            Spacer(modifier = Modifier.padding(top = 24.dp))
+            }
             SectionHeader(stringResource(R.string.section_app_selection))
 
             HorizontalDivider(
@@ -306,7 +381,7 @@ fun SettingsScreen(
                     )
                 }
                 Icon(
-                    imageVector = Icons.Default.KeyboardArrowRight,
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
                     tint = Color(0xFF888888)
                 )
@@ -318,7 +393,296 @@ fun SettingsScreen(
             )
 
             Spacer(modifier = Modifier.padding(top = 24.dp))
+                }
+            }
         }
+    }
+}
+
+@Composable
+private fun LivePreviewCard(snapshot: SettingsSnapshot, track: NotificationPreviewTrack?) {
+    val isLive = track != null
+    val accent = when {
+        track == null -> Color(0xFFFF4548)
+        track.accentColor != null -> Color(track.accentColor)
+        else -> MaterialTheme.colorScheme.primary
+    }
+    val title = track?.title?.takeIf(String::isNotBlank)
+        ?: stringResource(R.string.preview_demo_title)
+    val artist = track?.artist?.takeIf(String::isNotBlank)
+        ?: stringResource(R.string.preview_demo_artist)
+    val album = track?.album?.takeIf(String::isNotBlank)
+        ?: stringResource(R.string.preview_demo_album)
+    val providerName = track?.providerName?.takeIf(String::isNotBlank)
+        ?: stringResource(R.string.preview_demo_provider)
+    val providerIcon = track?.providerIconRes ?: R.drawable.spotify
+    val elapsed = track?.positionMs?.let(::formatTime)
+        ?: stringResource(R.string.preview_demo_elapsed)
+    val duration = track?.durationMs?.let(::formatTime)
+        ?: stringResource(R.string.preview_demo_duration)
+    val progress = if (track != null && track.durationMs > 0) {
+        val durationUnits = (track.durationMs / 1_000L).coerceIn(1L, 86_400L)
+        val positionUnits = (track.positionMs / 1_000L).coerceIn(0L, durationUnits)
+        positionUnits.toFloat() / durationUnits.toFloat()
+    } else {
+        0.42f
+    }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(28.dp),
+        color = Color(0xFF202124)
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        stringResource(R.string.preview_demo_clock),
+                        color = Color.White,
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                    Surface(shape = CircleShape, color = Color(0xFF303134)) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                        ) {
+                            Icon(
+                                painter = androidx.compose.ui.res.painterResource(providerIcon),
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(13.dp)
+                            )
+                            val pillText = if (snapshot.pillContent == PillContent.TITLE) title else elapsed
+                            Text(
+                                text = pillText.take(7),
+                                color = Color.White,
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        }
+                    }
+                }
+                Surface(
+                    shape = CircleShape,
+                    color = if (isLive) accent else MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Text(
+                        text = stringResource(if (isLive) R.string.live_preview else R.string.static_preview),
+                        color = if (isLive) Color(0xFF171719) else MaterialTheme.colorScheme.onPrimaryContainer,
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    )
+                }
+            }
+
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(26.dp),
+                color = Color(0xFF171719)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Surface(shape = CircleShape, color = accent) {
+                            Icon(
+                                painter = androidx.compose.ui.res.painterResource(providerIcon),
+                                contentDescription = null,
+                                tint = Color(0xFF171719),
+                                modifier = Modifier.padding(8.dp).size(30.dp)
+                            )
+                        }
+                        Column(modifier = Modifier.weight(1f).padding(start = 10.dp)) {
+                            Text(
+                                text = title,
+                                color = Color.White,
+                                style = MaterialTheme.typography.titleSmall,
+                                maxLines = 1
+                            )
+                            val providerAndTime = buildList {
+                                if (snapshot.showMusicProvider) add(providerName)
+                                if (snapshot.showTimestamp) {
+                                    add(stringResource(R.string.preview_elapsed_duration_format, elapsed, duration))
+                                }
+                            }.joinToString(" · ")
+                            if (providerAndTime.isNotEmpty()) {
+                                Text(
+                                    text = providerAndTime,
+                                    color = Color(0xFFBDBDBD),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    maxLines = 1
+                                )
+                            }
+                            val artistAndAlbum = buildList {
+                                if (snapshot.showArtistName) add(artist)
+                                if (snapshot.showAlbumName) add(album)
+                            }.joinToString(" · ")
+                            if (artistAndAlbum.isNotEmpty()) {
+                                Text(
+                                    text = artistAndAlbum,
+                                    color = Color(0xFFE6E1E5),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                        if (snapshot.showAlbumArt) {
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.size(54.dp)
+                            ) {
+                                if (track?.albumArt != null) {
+                                    Image(
+                                        bitmap = track.albumArt.asImageBitmap(),
+                                        contentDescription = stringResource(
+                                            R.string.preview_album_cover_description,
+                                            album
+                                        ),
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                } else {
+                                    Image(
+                                        painter = androidx.compose.ui.res.painterResource(R.drawable.preview_slow_rush),
+                                        contentDescription = stringResource(
+                                            R.string.preview_album_cover_description,
+                                            album
+                                        ),
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (snapshot.showProgress) {
+                        BoxWithConstraints(
+                            modifier = Modifier.fillMaxWidth().height(24.dp)
+                        ) {
+                            val thumbSize = 22.dp
+                            val thumbOffset = (maxWidth - thumbSize).coerceAtLeast(0.dp) * progress
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.CenterStart)
+                                    .fillMaxWidth()
+                                    .padding(horizontal = thumbSize / 2)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(3.dp)
+                                        .background(Color(0xFF34343A), CircleShape)
+                                )
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth(progress)
+                                        .height(5.dp)
+                                        .background(accent, CircleShape)
+                                )
+                            }
+                            Icon(
+                                painter = androidx.compose.ui.res.painterResource(R.drawable.ic_progress_thumb),
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier
+                                    .align(Alignment.CenterStart)
+                                    .offset(x = thumbOffset)
+                                    .size(thumbSize)
+                            )
+                        }
+                    }
+
+                    if (snapshot.showActionButtons) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            if (snapshot.replacePrevWithDeviceSwitcher) {
+                                Surface(
+                                    modifier = Modifier.weight(1f).height(48.dp),
+                                    shape = CircleShape,
+                                    color = Color(0xFF303033)
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Icon(
+                                            painter = androidx.compose.ui.res.painterResource(R.drawable.ic_cast),
+                                            contentDescription = null,
+                                            tint = Color(0xFFE6E1E5),
+                                            modifier = Modifier.size(22.dp)
+                                        )
+                                    }
+                                }
+                            } else {
+                                PreviewAction(R.drawable.ic_skip_previous_rounded, Modifier.weight(1f))
+                            }
+                            Button(
+                                onClick = {},
+                                modifier = Modifier.weight(1.35f).height(48.dp),
+                                shape = CircleShape,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = Color(0xFFE4C9BA),
+                                    contentColor = Color(0xFF30241F)
+                                )
+                            ) {
+                                Icon(
+                                    painter = androidx.compose.ui.res.painterResource(
+                                        if (track?.isPlaying == false) R.drawable.ic_play_rounded
+                                        else R.drawable.ic_pause_rounded
+                                    ),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                            PreviewAction(R.drawable.ic_skip_next_rounded, Modifier.weight(1f))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PreviewAction(iconRes: Int, modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier.height(48.dp),
+        shape = CircleShape,
+        color = Color(0xFF303033)
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                painter = androidx.compose.ui.res.painterResource(iconRes),
+                contentDescription = null,
+                tint = Color(0xFFE6E1E5),
+                modifier = Modifier.size(22.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun ExpressiveSettingsGroup(content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(26.dp),
+        color = Color(0xFF1D1D20)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            content = content
+        )
     }
 }
 
@@ -442,14 +806,15 @@ fun SectionHeader(title: String) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 8.dp)
+            .padding(top = 20.dp, bottom = 12.dp)
     ) {
         Text(
             text = title.uppercase(),
-            color = Color(0xFF888888),
-            fontSize = 12.sp,
-            style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.padding(bottom = 4.dp)
+            color = Color(0xFFB0B0B0),
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.4.sp,
+            style = MaterialTheme.typography.labelLarge
         )
 //        HorizontalDivider(color = Color(0xFF333333), thickness = 1.dp)
     }

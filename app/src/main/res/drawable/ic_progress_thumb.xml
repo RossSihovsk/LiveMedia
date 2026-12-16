@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+    <!-- Material 3 Expressive vertical rounded playhead pill thumb -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,1.5A2,2 0 0,1 10,3.5L10,12.5A2,2 0 0,1 8,14.5A2,2 0 0,1 6,12.5L6,3.5A2,2 0 0,1 8,1.5Z" />
+</vector>

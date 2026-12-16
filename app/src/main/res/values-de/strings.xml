@@ -80,5 +80,33 @@
     <string name="app_selection_title">Apps auswählen</string>
     <string name="app_selection_enable_all">Alle aktivieren</string>
     <string name="app_selection_disable_all">Alle deaktivieren</string>
+
+    <!-- Additional UI and notification strings -->
+    <string name="accessibility_service_label">LiveMedia Bedienungshilfedienst</string>
+    <string name="action_fast_forward">Vorspulen</string>
+    <string name="action_next">Weiter</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_play">Wiedergabe</string>
+    <string name="action_previous">Zurück</string>
+    <string name="action_rewind">Zurückspulen</string>
+    <string name="app_selection_search_hint">Apps suchen...</string>
+    <string name="back">Zurück</string>
+    <string name="search">Suchen</string>
+    <string name="channel_media_live_updates">Medien-Live-Updates</string>
+    <string name="live_preview">Live-Vorschau</string>
+    <string name="static_preview">Statische Vorschau</string>
+    <string name="notification_listener_label">Medien-Live-Update-Dienst</string>
+    <string name="permission_granted">Erteilt</string>
+    <string name="permission_optional">Optional</string>
+    <string name="permission_promoted_button">Live-Updates zulassen</string>
+    <string name="permission_promoted_desc">LiveMedia erlauben, die Medienbenachrichtigung in der Statusleiste und im Benachrichtigungsbereich hervorzuheben.</string>
+    <string name="permission_promoted_title">Berechtigung für Live-Updates erforderlich</string>
+    <string name="permission_setup_desc">Erteile Zugriff, um Medienbenachrichtigungen und die optionale Erkennung der Benachrichtigungsleiste zu aktivieren.</string>
+    <string name="permission_setup_title">LiveMedia einrichten</string>
+    <string name="preview_album_cover_description">Albumcover von %1$s</string>
+    <string name="section_visibility">Sichtbarkeit</string>
+    <string name="start_music_to_see_live_preview">Starte Musik, um die Live-Vorschau zu sehen</string>
+    <string name="unknown_app">Unbekannte App</string>
+    <string name="unknown_title">Unbekannter Titel</string>
 </resources>
 

@@ -80,5 +80,33 @@
     <string name="app_selection_title">Sélectionner les applications</string>
     <string name="app_selection_enable_all">Tout activer</string>
     <string name="app_selection_disable_all">Tout désactiver</string>
+
+    <!-- Additional UI and notification strings -->
+    <string name="accessibility_service_label">Service d’accessibilité LiveMedia</string>
+    <string name="action_fast_forward">Avance rapide</string>
+    <string name="action_next">Suivant</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_play">Lecture</string>
+    <string name="action_previous">Précédent</string>
+    <string name="action_rewind">Retour rapide</string>
+    <string name="app_selection_search_hint">Rechercher des applications...</string>
+    <string name="back">Retour</string>
+    <string name="search">Rechercher</string>
+    <string name="channel_media_live_updates">Mises à jour multimédias en direct</string>
+    <string name="live_preview">Aperçu en direct</string>
+    <string name="static_preview">Aperçu statique</string>
+    <string name="notification_listener_label">Service de mises à jour multimédias</string>
+    <string name="permission_granted">Accordée</string>
+    <string name="permission_optional">Facultatif</string>
+    <string name="permission_promoted_button">Autoriser les mises à jour en direct</string>
+    <string name="permission_promoted_desc">Autorisez LiveMedia à mettre en avant la notification multimédia dans la barre d’état et le volet des notifications.</string>
+    <string name="permission_promoted_title">Autorisation des mises à jour en direct requise</string>
+    <string name="permission_setup_desc">Accordez l’accès pour activer les notifications multimédias et la détection facultative du volet des réglages rapides.</string>
+    <string name="permission_setup_title">Configurer LiveMedia</string>
+    <string name="preview_album_cover_description">Pochette de l’album %1$s</string>
+    <string name="section_visibility">Visibilité</string>
+    <string name="start_music_to_see_live_preview">Lancez la musique pour voir l’aperçu en direct</string>
+    <string name="unknown_app">Application inconnue</string>
+    <string name="unknown_title">Titre inconnu</string>
 </resources>
 

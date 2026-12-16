@@ -6,26 +6,20 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.drawable.toBitmap
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ross.livemedia.R
 import com.ross.livemedia.data.repository.AppInfo
-import com.ross.livemedia.data.repository.AppRepository
-import com.ross.livemedia.storage.StorageHelper
 import com.ross.livemedia.allowed_apps.AllowedAppsViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -33,15 +27,11 @@ import com.ross.livemedia.allowed_apps.AllowedAppsViewModel
 fun AppSelectionScreen(
     onBack: () -> Unit
 ) {
-    val context = LocalContext.current
-    val viewModel: AllowedAppsViewModel = viewModel(
-        factory = object : ViewModelProvider.Factory {
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                val repository = AppRepository(context, StorageHelper(context))
-                return AllowedAppsViewModel(repository) as T
-            }
-        }
-    )
+    val viewModel: AllowedAppsViewModel = viewModel()
+
+    LaunchedEffect(Unit) {
+        viewModel.refresh()
+    }
 
     val apps = viewModel.uiState.collectAsState().value
     val isLoading = viewModel.isLoading.collectAsState().value
@@ -63,8 +53,8 @@ fun AppSelectionScreen(
                     navigationIcon = {
                         IconButton(onClick = onBack) {
                             Icon(
-                                Icons.Default.ArrowBack,
-                                contentDescription = "Back",
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(R.string.back),
                                 tint = Color.White
                             )
                         }
@@ -84,11 +74,13 @@ fun AppSelectionScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
-                    placeholder = { Text("Search apps...", color = Color.Gray) },
+                    placeholder = {
+                        Text(stringResource(R.string.app_selection_search_hint), color = Color.Gray)
+                    },
                     leadingIcon = {
                         Icon(
                             Icons.Default.Search,
-                            contentDescription = "Search",
+                            contentDescription = stringResource(R.string.search),
                             tint = Color.Gray
                         )
                     },
@@ -112,13 +104,13 @@ fun AppSelectionScreen(
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     Button(
-                        onClick = { viewModel.setAllEnabled(true) },
+                        onClick = { viewModel.setVisibleEnabled(true) },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF333333))
                     ) {
                         Text(stringResource(R.string.app_selection_enable_all), color = Color.White)
                     }
                     Button(
-                        onClick = { viewModel.setAllEnabled(false) },
+                        onClick = { viewModel.setVisibleEnabled(false) },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF333333))
                     ) {
                         Text(
@@ -134,9 +126,13 @@ fun AppSelectionScreen(
                     }
                 } else {
                     LazyColumn(modifier = Modifier.fillMaxSize()) {
-                        items(apps) { app ->
+                        items(apps, key = { it.packageName }) { app ->
+                            val iconBitmap by produceState<ImageBitmap?>(initialValue = null, app.packageName) {
+                                value = viewModel.loadIcon(app.packageName)
+                            }
                             AppItem(
                                 app = app,
+                                iconBitmap = iconBitmap,
                                 onToggle = { viewModel.toggleApp(app.packageName, it) })
                         }
                     }
@@ -147,22 +143,26 @@ fun AppSelectionScreen(
 }
 
 @Composable
-fun AppItem(app: AppInfo, onToggle: (Boolean) -> Unit) {
+fun AppItem(app: AppInfo, iconBitmap: ImageBitmap?, onToggle: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        app.icon?.let {
+        if (iconBitmap != null) {
             Image(
-                bitmap = it.toBitmap().asImageBitmap(),
+                bitmap = iconBitmap,
                 contentDescription = null,
                 modifier = Modifier.size(40.dp)
             )
-        } ?: Box(modifier = Modifier
-            .size(40.dp)
-            .background(Color.Gray))
+        } else {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(Color.Gray)
+            )
+        }
 
         Column(
             modifier = Modifier

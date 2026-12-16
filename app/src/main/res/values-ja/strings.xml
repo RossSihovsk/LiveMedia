@@ -80,5 +80,33 @@
     <string name="app_selection_title">アプリを選択</string>
     <string name="app_selection_enable_all">すべて有効</string>
     <string name="app_selection_disable_all">すべて無効</string>
+
+    <!-- Additional UI and notification strings -->
+    <string name="accessibility_service_label">LiveMedia ユーザー補助サービス</string>
+    <string name="action_fast_forward">早送り</string>
+    <string name="action_next">次へ</string>
+    <string name="action_pause">一時停止</string>
+    <string name="action_play">再生</string>
+    <string name="action_previous">前へ</string>
+    <string name="action_rewind">巻き戻し</string>
+    <string name="app_selection_search_hint">アプリを検索...</string>
+    <string name="back">戻る</string>
+    <string name="search">検索</string>
+    <string name="channel_media_live_updates">メディアのライブアップデート</string>
+    <string name="live_preview">ライブプレビュー</string>
+    <string name="static_preview">静的プレビュー</string>
+    <string name="notification_listener_label">メディアライブアップデートサービス</string>
+    <string name="permission_granted">許可済み</string>
+    <string name="permission_optional">任意</string>
+    <string name="permission_promoted_button">ライブアップデートを許可</string>
+    <string name="permission_promoted_desc">メディア通知をステータスバーと通知シェードに表示することをLiveMediaに許可します。</string>
+    <string name="permission_promoted_title">ライブアップデートの権限が必要です</string>
+    <string name="permission_setup_desc">メディア通知と、任意のクイック設定検出を有効にするためにアクセスを許可してください。</string>
+    <string name="permission_setup_title">LiveMedia を設定</string>
+    <string name="preview_album_cover_description">%1$s のアルバムカバー</string>
+    <string name="section_visibility">表示設定</string>
+    <string name="start_music_to_see_live_preview">音楽を再生するとライブプレビューが表示されます</string>
+    <string name="unknown_app">不明なアプリ</string>
+    <string name="unknown_title">不明なタイトル</string>
 </resources>
 

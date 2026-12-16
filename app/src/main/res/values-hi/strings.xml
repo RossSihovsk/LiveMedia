@@ -80,5 +80,33 @@
     <string name="app_selection_title">ऐप्स चुनें</string>
     <string name="app_selection_enable_all">सभी सक्षम करें</string>
     <string name="app_selection_disable_all">सभी अक्षम करें</string>
+
+    <!-- Additional UI and notification strings -->
+    <string name="accessibility_service_label">LiveMedia ऐक्सेसिबिलिटी सेवा</string>
+    <string name="action_fast_forward">तेज़ आगे</string>
+    <string name="action_next">अगला</string>
+    <string name="action_pause">रोकें</string>
+    <string name="action_play">चलाएँ</string>
+    <string name="action_previous">पिछला</string>
+    <string name="action_rewind">पीछे करें</string>
+    <string name="app_selection_search_hint">ऐप्लिकेशन खोजें...</string>
+    <string name="back">वापस</string>
+    <string name="search">खोजें</string>
+    <string name="channel_media_live_updates">मीडिया लाइव अपडेट</string>
+    <string name="live_preview">लाइव प्रीव्यू</string>
+    <string name="static_preview">स्टैटिक प्रीव्यू</string>
+    <string name="notification_listener_label">मीडिया लाइव अपडेट सेवा</string>
+    <string name="permission_granted">अनुमति मिली</string>
+    <string name="permission_optional">वैकल्पिक</string>
+    <string name="permission_promoted_button">लाइव अपडेट की अनुमति दें</string>
+    <string name="permission_promoted_desc">LiveMedia को मीडिया सूचना स्टेटस बार और सूचना शेड में दिखाने की अनुमति दें।</string>
+    <string name="permission_promoted_title">लाइव अपडेट की अनुमति ज़रूरी है</string>
+    <string name="permission_setup_desc">मीडिया सूचनाएँ और वैकल्पिक क्विक सेटिंग्स पहचान चालू करने के लिए पहुँच दें।</string>
+    <string name="permission_setup_title">LiveMedia सेट अप करें</string>
+    <string name="preview_album_cover_description">%1$s एल्बम का कवर</string>
+    <string name="section_visibility">दिखने की सेटिंग</string>
+    <string name="start_music_to_see_live_preview">लाइव प्रीव्यू देखने के लिए संगीत चलाएँ</string>
+    <string name="unknown_app">अनजान ऐप</string>
+    <string name="unknown_title">अनजान शीर्षक</string>
 </resources>
 

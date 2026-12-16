@@ -10,7 +10,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.SideEffect
+import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.runtime.collectAsState
 import com.ross.livemedia.notification.MediaNotificationListenerService
 import com.ross.livemedia.storage.StorageHelper
@@ -30,20 +30,13 @@ class MainActivity : ComponentActivity() {
         storageHelper = StorageHelper(this) // Initialize SettingsManager
 
         setContent {
-            MaterialTheme {
+            MaterialTheme(colorScheme = dynamicDarkColorScheme(this@MainActivity)) {
                 val uiState = viewModel.uiState.collectAsState().value
                 val requestPermissionLauncher = rememberLauncherForActivityResult(
                     ActivityResultContracts.RequestPermission()
                 ) { isGranted: Boolean ->
                     if (isGranted) {
                         viewModel.onPostNotificationPermissionGranted()
-                    }
-                }
-
-                SideEffect {
-                    viewModel.checkPermissions()
-                    if (!uiState.hasPostNotificationPermission) {
-                        requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                     }
                 }
 
@@ -105,4 +98,5 @@ class MainActivity : ComponentActivity() {
             startService(intent)
         }
     }
+
 }
