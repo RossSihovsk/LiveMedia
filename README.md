@@ -28,12 +28,13 @@ The codebase is organized into the following key modules:
 
 ## 🚀 Setup and Permissions
 
-The first-run setup keeps the original order:
+Since LiveMedia intercepts system notifications, explicit user permission is required.
 
-1. **Notification Listener** — allows LiveMedia to read active media sessions and their track details.
-2. **Post Notifications** — tap the on-screen button to allow LiveMedia to publish its media notification.
-3. **Accessibility (optional)** — lets LiveMedia detect when Quick Settings or the notification shade is open. You can skip this step.
-
+### Required Permissions
+| Permission | Reason |
+| :--- | :--- |
+| **Notification Listener** | Required by `MediaNotificationListenerService` to access media metadata and session tokens. |
+| **Accessibility Service** | Required by `QSStateListener` to detect when Quick Settings or the Notification Shade is opened, allowing the app to hide notifications during user interaction. |
 After setup, start music in a supported player. The custom notification is hidden while the phone is locked by default and refreshed after unlock. Enabling the optional shade-hiding setting requires Accessibility access.
 
 ### Live Updates
