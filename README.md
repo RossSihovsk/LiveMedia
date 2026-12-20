@@ -35,6 +35,7 @@ Since LiveMedia intercepts system notifications, explicit user permission is req
 | :--- | :--- |
 | **Notification Listener** | Required by `MediaNotificationListenerService` to access media metadata and session tokens. |
 | **Accessibility Service** | Required by `QSStateListener` to detect when Quick Settings or the Notification Shade is opened, allowing the app to hide notifications during user interaction. |
+
 After setup, start music in a supported player. The custom notification is hidden while the phone is locked by default and refreshed after unlock. Enabling the optional shade-hiding setting requires Accessibility access.
 
 ### Live Updates
