@@ -8,9 +8,9 @@ enum class MusicProvider(
     val iconRes: Int
 ) {
     UNKNOWN(
-        "Unknown Player",
+        "",
         "unknown.package",
-        R.drawable.apple_music
+        R.drawable.ic_music_note_rounded
     ),
     SPOTIFY(
         "Spotify",

@@ -80,5 +80,33 @@
     <string name="app_selection_title">Wybierz aplikacje</string>
     <string name="app_selection_enable_all">Włącz wszystko</string>
     <string name="app_selection_disable_all">Wyłącz wszystko</string>
+
+    <!-- Additional UI and notification strings -->
+    <string name="accessibility_service_label">Usługa ułatwień dostępu LiveMedia</string>
+    <string name="action_fast_forward">Przewiń do przodu</string>
+    <string name="action_next">Następny</string>
+    <string name="action_pause">Wstrzymaj</string>
+    <string name="action_play">Odtwórz</string>
+    <string name="action_previous">Poprzedni</string>
+    <string name="action_rewind">Przewiń do tyłu</string>
+    <string name="app_selection_search_hint">Szukaj aplikacji...</string>
+    <string name="back">Wstecz</string>
+    <string name="search">Szukaj</string>
+    <string name="channel_media_live_updates">Aktualizacje multimediów na żywo</string>
+    <string name="live_preview">Podgląd na żywo</string>
+    <string name="static_preview">Podgląd statyczny</string>
+    <string name="notification_listener_label">Usługa aktualizacji multimediów na żywo</string>
+    <string name="permission_granted">Przyznano</string>
+    <string name="permission_optional">Opcjonalne</string>
+    <string name="permission_promoted_button">Zezwól na aktualizacje na żywo</string>
+    <string name="permission_promoted_desc">Zezwól LiveMedia wyróżniać powiadomienie multimedialne na pasku stanu i w panelu powiadomień.</string>
+    <string name="permission_promoted_title">Wymagane uprawnienie do aktualizacji na żywo</string>
+    <string name="permission_setup_desc">Przyznaj dostęp, aby włączyć powiadomienia multimedialne i opcjonalne wykrywanie panelu szybkich ustawień.</string>
+    <string name="permission_setup_title">Skonfiguruj LiveMedia</string>
+    <string name="preview_album_cover_description">Okładka albumu %1$s</string>
+    <string name="section_visibility">Widoczność</string>
+    <string name="start_music_to_see_live_preview">Odtwórz muzykę, aby zobaczyć podgląd na żywo</string>
+    <string name="unknown_app">Nieznana aplikacja</string>
+    <string name="unknown_title">Nieznany tytuł</string>
 </resources>
 

@@ -3,27 +3,38 @@ package com.ross.livemedia.notification
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.content.Intent
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
+import com.ross.livemedia.BuildConfig
+import com.ross.livemedia.R
 import com.ross.livemedia.utils.Logger
 
 class MediaNotificationListenerService : NotificationListenerService() {
     private val logger = Logger("MediaListenerService")
-    private lateinit var viewModel: NotificationViewModel
-    
-    // We need to keep NotificationManager here to perform notify/cancel
-    private val notificationManager by lazy { getSystemService(NOTIFICATION_SERVICE) as NotificationManager }
+    private var viewModel: NotificationViewModel? = null
+
+    private val notificationManager by lazy {
+        getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+    }
 
     override fun onCreate() {
         super.onCreate()
         logger.info("onCreate")
-
         createNotificationChannel()
+    }
 
-        viewModel = NotificationViewModel(
-            application = application,
+    override fun onListenerConnected() {
+        super.onListenerConnected()
+        logger.info("onListenerConnected")
+
+        val vm = viewModel ?: NotificationViewModel(
+            context = application,
             onShowNotification = { notification ->
+                if (BuildConfig.DEBUG) {
+                    val promotable = notification.hasPromotableCharacteristics()
+                    val canPromote = notificationManager.canPostPromotedNotifications()
+                    logger.info("notify() promotable=$promotable canPostPromoted=$canPromote chip=${notification.shortCriticalText}")
+                }
                 notificationManager.notify(NOTIFICATION_ID, notification)
             },
             onCancelNotification = {
@@ -32,60 +43,70 @@ class MediaNotificationListenerService : NotificationListenerService() {
             hasOtherLiveUpdateNotification = {
                 checkOtherLiveUpdateNotification()
             }
-        )
-        
-        viewModel.init()
+        ).also { viewModel = it }
+
+        MediaActionReceiver.actionHandler = { action ->
+            vm.onTransportControlAction(action)
+        }
+
+        vm.init()
+
+        // Warm up source player smallIcons & colors from any already-posted media notifications
+        runCatching {
+            activeNotifications?.forEach { sbn ->
+                vm.onNotificationPosted(sbn)
+            }
+        }
+    }
+
+    override fun onListenerDisconnected() {
+        logger.info("onListenerDisconnected")
+        MediaActionReceiver.actionHandler = null
+        viewModel?.cleanup()
+        viewModel = null
+        super.onListenerDisconnected()
     }
 
     override fun onDestroy() {
-        viewModel.cleanup()
+        MediaActionReceiver.actionHandler = null
+        viewModel?.cleanup()
+        viewModel = null
         super.onDestroy()
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
-        viewModel.onNotificationPosted(sbn)
-        viewModel.onAnyNotificationChanged()
+        val vm = viewModel ?: return
+        vm.onNotificationPosted(sbn)
+        vm.onAnyNotificationChanged()
     }
 
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        viewModel.onTransportControlAction(intent?.action)
-        return super.onStartCommand(intent, flags, startId)
-    }
-
-    override fun onNotificationRemoved(sbn: StatusBarNotification?, rankingMap: RankingMap?, reason: Int) {
-        if (sbn?.id == NOTIFICATION_ID && sbn.packageName == packageName) {
-            // REASON_CANCEL = 2 (User dismissed single notification)
-            // REASON_CANCEL_ALL = 3 (User dismissed all notifications)
-            if (reason == REASON_CANCEL || reason == REASON_CANCEL_ALL) {
-                viewModel.onNotificationDismissed()
+    override fun onNotificationRemoved(
+        sbn: StatusBarNotification?,
+        rankingMap: RankingMap?,
+        reason: Int
+    ) {
+        val vm = viewModel ?: return
+        if (sbn != null) {
+            if (sbn.id == NOTIFICATION_ID && sbn.packageName == packageName) {
+                if (reason == REASON_CANCEL || reason == REASON_CANCEL_ALL) {
+                    vm.onNotificationDismissed()
+                }
+            } else if (sbn.packageName != packageName) {
+                vm.onSourceNotificationRemoved(sbn.packageName)
             }
         }
-        viewModel.onAnyNotificationChanged()
+        vm.onAnyNotificationChanged()
     }
 
     private fun checkOtherLiveUpdateNotification(): Boolean {
-        val active = try {
-            activeNotifications
-        } catch (e: Exception) {
-            null
-        }
+        val active = runCatching { activeNotifications }.getOrNull()
         if (active.isNullOrEmpty()) return false
         val ourPkg = packageName
         for (sbn in active) {
             if (sbn.packageName == ourPkg) continue
             val notification = sbn.notification ?: continue
-            val extras = notification.extras ?: continue
-
-            val isPromotedOngoing = extras.getBoolean("android.requestPromotedOngoing", false) ||
-                    extras.getBoolean("android.promotedOngoing", false) ||
-                    !extras.getCharSequence("android.shortCriticalText").isNullOrEmpty()
-
-            val isOngoingCategory = (notification.flags and Notification.FLAG_ONGOING_EVENT != 0) &&
-                    (notification.category == Notification.CATEGORY_PROGRESS ||
-                     notification.category == Notification.CATEGORY_NAVIGATION ||
-                     notification.category == Notification.CATEGORY_WORKOUT)
-
-            if (isPromotedOngoing || isOngoingCategory) {
+            // Ground-truth Android 16+ flag indicating an actively promoted Live Update notification
+            if ((notification.flags and Notification.FLAG_PROMOTED_ONGOING) != 0) {
                 return true
             }
         }
@@ -94,8 +115,15 @@ class MediaNotificationListenerService : NotificationListenerService() {
 
     private fun createNotificationChannel() {
         val channel = NotificationChannel(
-            CHANNEL_ID, "Media Live Updates", NotificationManager.IMPORTANCE_LOW
-        )
+            CHANNEL_ID,
+            getString(R.string.channel_media_live_updates),
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            setShowBadge(false)
+            setSound(null, null)
+            enableVibration(false)
+            enableLights(false)
+        }
         notificationManager.createNotificationChannel(channel)
     }
 

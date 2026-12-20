@@ -80,5 +80,33 @@
     <string name="app_selection_title">Seleccionar aplicaciones</string>
     <string name="app_selection_enable_all">Habilitar todo</string>
     <string name="app_selection_disable_all">Deshabilitar todo</string>
+
+    <!-- Additional UI and notification strings -->
+    <string name="accessibility_service_label">Servicio de accesibilidad de LiveMedia</string>
+    <string name="action_fast_forward">Avanzar rápido</string>
+    <string name="action_next">Siguiente</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_play">Reproducir</string>
+    <string name="action_previous">Anterior</string>
+    <string name="action_rewind">Retroceder</string>
+    <string name="app_selection_search_hint">Buscar aplicaciones...</string>
+    <string name="back">Atrás</string>
+    <string name="search">Buscar</string>
+    <string name="channel_media_live_updates">Actualizaciones multimedia en vivo</string>
+    <string name="live_preview">Vista previa en vivo</string>
+    <string name="static_preview">Vista previa estática</string>
+    <string name="notification_listener_label">Servicio de actualizaciones multimedia en vivo</string>
+    <string name="permission_granted">Concedido</string>
+    <string name="permission_optional">Opcional</string>
+    <string name="permission_promoted_button">Permitir actualizaciones en vivo</string>
+    <string name="permission_promoted_desc">Permite que LiveMedia destaque la notificación multimedia en la barra de estado y el panel de notificaciones.</string>
+    <string name="permission_promoted_title">Se necesita permiso para actualizaciones en vivo</string>
+    <string name="permission_setup_desc">Concede acceso para activar las notificaciones multimedia y la detección opcional del panel de ajustes rápidos.</string>
+    <string name="permission_setup_title">Configurar LiveMedia</string>
+    <string name="preview_album_cover_description">Portada del álbum %1$s</string>
+    <string name="section_visibility">Visibilidad</string>
+    <string name="start_music_to_see_live_preview">Reproduce música para ver la vista previa en vivo</string>
+    <string name="unknown_app">Aplicación desconocida</string>
+    <string name="unknown_title">Título desconocido</string>
 </resources>
 

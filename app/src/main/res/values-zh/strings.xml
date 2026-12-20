@@ -80,5 +80,33 @@
     <string name="app_selection_title">选择应用</string>
     <string name="app_selection_enable_all">全部启用</string>
     <string name="app_selection_disable_all">全部禁用</string>
+
+    <!-- Additional UI and notification strings -->
+    <string name="accessibility_service_label">LiveMedia 无障碍服务</string>
+    <string name="action_fast_forward">快进</string>
+    <string name="action_next">下一首</string>
+    <string name="action_pause">暂停</string>
+    <string name="action_play">播放</string>
+    <string name="action_previous">上一首</string>
+    <string name="action_rewind">快退</string>
+    <string name="app_selection_search_hint">搜索应用...</string>
+    <string name="back">返回</string>
+    <string name="search">搜索</string>
+    <string name="channel_media_live_updates">媒体实时更新</string>
+    <string name="live_preview">实时预览</string>
+    <string name="static_preview">静态预览</string>
+    <string name="notification_listener_label">媒体实时更新服务</string>
+    <string name="permission_granted">已授予</string>
+    <string name="permission_optional">可选</string>
+    <string name="permission_promoted_button">允许实时更新</string>
+    <string name="permission_promoted_desc">允许 LiveMedia 在状态栏和通知栏中突出显示媒体通知。</string>
+    <string name="permission_promoted_title">需要实时更新权限</string>
+    <string name="permission_setup_desc">授予访问权限以启用媒体通知和可选的快捷设置检测。</string>
+    <string name="permission_setup_title">设置 LiveMedia</string>
+    <string name="preview_album_cover_description">%1$s 专辑封面</string>
+    <string name="section_visibility">可见性</string>
+    <string name="start_music_to_see_live_preview">播放音乐以查看实时预览</string>
+    <string name="unknown_app">未知应用</string>
+    <string name="unknown_title">未知标题</string>
 </resources>
 

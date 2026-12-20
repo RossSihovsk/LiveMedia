@@ -79,5 +79,33 @@
     <string name="setting_replace_prev_with_device_switcher">Кнопка виводу аудіо</string>
     <string name="setting_replace_prev_with_device_switcher_desc">Замінити кнопку попереднього треку на кнопку Вивід для вибору пристрою.</string>
     <string name="action_output">Вивід</string>
+
+    <!-- Additional UI and notification strings -->
+    <string name="accessibility_service_label">Служба доступності LiveMedia</string>
+    <string name="action_fast_forward">Перемотати вперед</string>
+    <string name="action_next">Наступний</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_play">Відтворити</string>
+    <string name="action_previous">Попередній</string>
+    <string name="action_rewind">Перемотати назад</string>
+    <string name="app_selection_search_hint">Пошук програм...</string>
+    <string name="back">Назад</string>
+    <string name="search">Пошук</string>
+    <string name="channel_media_live_updates">Медіаоновлення наживо</string>
+    <string name="live_preview">Попередній перегляд наживо</string>
+    <string name="static_preview">Статичний перегляд</string>
+    <string name="notification_listener_label">Служба медіаоновлень наживо</string>
+    <string name="permission_granted">Надано</string>
+    <string name="permission_optional">Необов’язково</string>
+    <string name="permission_promoted_button">Дозволити оновлення наживо</string>
+    <string name="permission_promoted_desc">Дозвольте LiveMedia показувати медіасповіщення в рядку стану та панелі сповіщень.</string>
+    <string name="permission_promoted_title">Потрібен дозвіл на оновлення наживо</string>
+    <string name="permission_setup_desc">Надайте доступ, щоб увімкнути медіасповіщення та необов’язкове виявлення панелі швидких налаштувань.</string>
+    <string name="permission_setup_title">Налаштувати LiveMedia</string>
+    <string name="preview_album_cover_description">Обкладинка альбому %1$s</string>
+    <string name="section_visibility">Видимість</string>
+    <string name="start_music_to_see_live_preview">Увімкніть музику, щоб побачити попередній перегляд наживо</string>
+    <string name="unknown_app">Невідома програма</string>
+    <string name="unknown_title">Невідома назва</string>
 </resources>
 

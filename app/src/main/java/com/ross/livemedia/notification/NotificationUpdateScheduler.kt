@@ -13,21 +13,18 @@ class NotificationUpdateScheduler(
     private val updateRunnable = object : Runnable {
         override fun run() {
             val delay = nextDelayProvider()
-            if (delay != null && delay > 0) {
+            if (delay != null && delay > 0L) {
                 updateHandler.postDelayed(this, delay)
             } else {
-                logger.info("Runnable stopped.")
+                logger.info("Scheduler idle")
             }
         }
     }
 
-    fun scheduleUpdate() {
-        // Cancel any existing run to avoid duplicates
+    fun scheduleAfter(delayMs: Long) {
         updateHandler.removeCallbacks(updateRunnable)
-        // Schedule the next update after the specified delay instead of immediate post
-        val delay = nextDelayProvider()
-        if (delay != null && delay > 0) {
-            updateHandler.postDelayed(updateRunnable, delay)
+        if (delayMs > 0L) {
+            updateHandler.postDelayed(updateRunnable, delayMs)
         }
     }
 

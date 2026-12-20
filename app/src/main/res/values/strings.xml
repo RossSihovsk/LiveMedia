@@ -4,9 +4,25 @@
     
     <!-- Settings Screen -->
     <string name="settings_title">Settings</string>
+    <string name="live_preview">Live preview</string>
+    <string name="static_preview">Static preview</string>
+    <string name="start_music_to_see_live_preview">Start music to see Live Preview</string>
+    <string name="preview_demo_clock" translatable="false">12:34</string>
+    <string name="preview_demo_title" translatable="false">Borderline</string>
+    <string name="preview_demo_artist" translatable="false">Tame Impala</string>
+    <string name="preview_demo_album" translatable="false">The Slow Rush</string>
+    <string name="preview_demo_provider" translatable="false">Spotify</string>
+    <string name="preview_demo_elapsed" translatable="false">1:46</string>
+    <string name="preview_demo_duration" translatable="false">3:57</string>
+    <string name="preview_album_cover_description">%1$s album cover</string>
+    <string name="preview_elapsed_duration_format" translatable="false">%1$s / %2$s</string>
+    <string name="back">Back</string>
+    <string name="search">Search</string>
+    <string name="app_selection_search_hint">Search apps...</string>
     
     <!-- Section Headers -->
     <string name="section_notification_body">Notification Body</string>
+    <string name="section_visibility">Visibility</string>
     <string name="section_status_bar_pill">Status Bar Pill</string>
     
     <!-- Notification Body Settings -->
@@ -50,6 +66,10 @@
     <string name="pill_option_remaining_desc">Show time left in the song. The title will be shown anyway when music is on pause</string>
     
     <!-- Permission Screen -->
+    <string name="permission_setup_title">Set up LiveMedia</string>
+    <string name="permission_setup_desc">Grant access to enable media notifications and optional shade detection.</string>
+    <string name="permission_optional">Optional</string>
+    <string name="permission_granted">Granted</string>
     <string name="permission_notification_listener_title">Notification Listener Permission Needed</string>
     <string name="permission_notification_listener_desc">This app requires Notification Access to detect media playback and create a live update. Please grant permission in the system settings.</string>
     <string name="permission_notification_listener_button">Grant Notification Listener Permission</string>
@@ -57,6 +77,10 @@
     <string name="permission_post_notification_title">Post Notification Permission Needed</string>
     <string name="permission_post_notification_desc">This app requires permission to post notifications to show the media controls.</string>
     <string name="permission_post_notification_button">Grant Post Notification Permission</string>
+
+    <string name="permission_promoted_title">Live Updates Permission Needed</string>
+    <string name="permission_promoted_desc">Allow LiveMedia to promote the media notification into the status bar and notification shade.</string>
+    <string name="permission_promoted_button">Allow Live Updates</string>
     
     <string name="permission_accessibility_title">Accessibility Permission Needed</string>
     <string name="permission_accessibility_desc">This app requires Accessibility Access to detect when Quick Settings are opened. Please grant permission in the system settings.</string>
@@ -80,4 +104,16 @@
     <string name="setting_hide_on_pause_1min_desc">Dismiss notification 1 minute after playback is paused</string>
     <string name="setting_hide_on_other_live_update">Hide on other Live Update</string>
     <string name="setting_hide_on_other_live_update_desc">Hide notification if another app has an active Live Update notification.</string>
+
+    <string name="notification_listener_label">Media Live Update Service</string>
+    <string name="accessibility_service_label">LiveMedia Accessibility Service</string>
+    <string name="channel_media_live_updates">Media Live Updates</string>
+    <string name="unknown_app">Unknown App</string>
+    <string name="unknown_title">Unknown Title</string>
+    <string name="action_previous">Previous</string>
+    <string name="action_next">Next</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_rewind">Rewind</string>
+    <string name="action_fast_forward">Fast forward</string>
 </resources>
