@@ -13,6 +13,36 @@ Tap the status-bar pill to open the expanded notification:
 | :---: | :---: |
 | ![Demo of tapping the LiveMedia status-bar pill](docs/assets/status-bar-pill-interaction.gif) | ![Demo of opening the full LiveMedia notification](docs/assets/expanded-notification-interaction.gif) |
 
+
+## 🎨 Customization & Supported Apps
+
+The settings preview stays pinned while you scroll. It mirrors the current song during playback and switches to the static demo when no song is playing or playback is paused.
+
+**Notification content:** Choose whether to show album art, artist, album, provider, timestamps, progress, and playback buttons. The progress accent follows album art when a color can be extracted. The output-button option replaces Previous with Android's audio device picker.
+
+**Status-bar pill:** Choose the song title, elapsed time, or remaining time. Long titles can scroll and remain within Android's seven-character limit.
+
+**Visibility:** Optionally hide the notification when Quick Settings or the notification shade is open, when playback is paused, or when another app has an active Live Update. Accessibility access is required for shade detection.
+
+**Supported media players:** View the [list of supported apps](https://github.com/RossSihovsk/LiveMedia/blob/main/app/src/main/java/com/ross/livemedia/media/MusicProvider.kt) that display their icons in the status bar pill.
+
+## 📸 Screenshots
+
+### Media notification
+
+These examples show different tracks and album-art colors:
+
+| Amber artwork accent | Rose artwork accent | Violet artwork accent |
+| :---: | :---: | :---: |
+| ![LiveMedia notification with an amber album-art accent](docs/assets/notification-orange-accent.png) | ![LiveMedia notification with a rose album-art accent](docs/assets/notification-red-accent.png) | ![LiveMedia notification with a violet album-art accent](docs/assets/notification-purple-accent.png) |
+
+### Settings and preview
+
+| Active playback | No music or paused |
+| :---: | :---: |
+| ![LiveMedia settings with the active song in the sticky notification preview](docs/assets/settings-live-preview.png) | ![LiveMedia settings with the static demo notification preview](docs/assets/settings-static-preview.png) |
+
+
 ## 🛠️ Code Description
 
 The codebase is organized into the following key modules:
@@ -94,34 +124,6 @@ LiveMedia uses the device language when available and defaults to English otherw
 | Japanese | `ja` | 日本語 |
 | French | `fr` | Français |
 | Indonesian | `id` | Bahasa Indonesia |
-
-## 🎨 Customization & Supported Apps
-
-The settings preview stays pinned while you scroll. It mirrors the current song during playback and switches to the static demo when no song is playing or playback is paused.
-
-**Notification content:** Choose whether to show album art, artist, album, provider, timestamps, progress, and playback buttons. The progress accent follows album art when a color can be extracted. The output-button option replaces Previous with Android's audio device picker.
-
-**Status-bar pill:** Choose the song title, elapsed time, or remaining time. Long titles can scroll and remain within Android's seven-character limit.
-
-**Visibility:** Optionally hide the notification when Quick Settings or the notification shade is open, when playback is paused, or when another app has an active Live Update. Accessibility access is required for shade detection.
-
-**Supported media players:** View the [list of supported apps](https://github.com/RossSihovsk/LiveMedia/blob/main/app/src/main/java/com/ross/livemedia/media/MusicProvider.kt) that display their icons in the status bar pill.
-
-## 📸 Screenshots
-
-### Media notification
-
-These examples show different tracks and album-art colors:
-
-| Amber artwork accent | Rose artwork accent | Violet artwork accent |
-| :---: | :---: | :---: |
-| ![LiveMedia notification with an amber album-art accent](docs/assets/notification-orange-accent.png) | ![LiveMedia notification with a rose album-art accent](docs/assets/notification-red-accent.png) | ![LiveMedia notification with a violet album-art accent](docs/assets/notification-purple-accent.png) |
-
-### Settings and preview
-
-| Active playback | No music or paused |
-| :---: | :---: |
-| ![LiveMedia settings with the active song in the sticky notification preview](docs/assets/settings-live-preview.png) | ![LiveMedia settings with the static demo notification preview](docs/assets/settings-static-preview.png) |
 
 ## ⭐ Star History
 
