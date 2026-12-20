@@ -7,8 +7,6 @@
 
 The goal of **LiveMedia** is to turn Android media playback into a **persistent, glanceable, and interactive experience**. LiveMedia creates an ongoing media notification with track details and playback controls, and can show a compact status-bar live update. It is designed for **Android 16 and newer**, with a preference for Google Pixel phones.
 
-Selected performance and notification refinements are adapted from [NewLiveMedia](https://github.com/stonepulse/LiveMedia). LiveMedia keeps its original purpose and permission flow, with a redesigned dark Material 3 settings experience.
-
 Tap the status-bar pill to open the expanded notification:
 
 | Status-bar pill interaction | Expanded notification interaction |
@@ -27,21 +25,6 @@ The codebase is organized into the following key modules:
 - **`storage`**: Persists notification content and visibility preferences.
 - **`permission`**: Checks notification listener, notification posting, and optional accessibility permissions.
 - **`utils`**: Provides notification styling, progress formatting, and shared helpers.
-
-### Architecture
-
-The architecture follows the same core flow as NewLiveMedia: the listener observes player changes, the media manager tracks the active session, artwork is cached, and the notification view model posts updates. This diagram reflects LiveMedia's current components; NewLiveMedia-only features such as `MetricStyle` are not included.
-
-```mermaid
-flowchart LR
-    Player[Media app] -->|MediaSession and player notification| Listener[MediaNotificationListenerService]
-    Listener --> Manager[MediaStateManager]
-    Manager -->|Track and playback state| ViewModel[NotificationViewModel]
-    Artwork[AlbumArtCache] -->|Artwork and accent color| ViewModel
-    Shade[QSStateListener] -->|Optional shade visibility| ViewModel
-    Scheduler[NotificationUpdateScheduler] -->|Scheduled refresh| ViewModel
-    ViewModel -->|Build and post notification| SystemUI[Android NotificationManager and SystemUI]
-```
 
 ## 🚀 Setup and Permissions
 
@@ -78,6 +61,21 @@ Requirements: **Android SDK Platform 37**, **JDK 17**, and a device running **An
 
 **Application ID:** `com.ross.livemedia`
 
+### Architecture
+
+The architecture follows the same core flow as NewLiveMedia: the listener observes player changes, the media manager tracks the active session, artwork is cached, and the notification view model posts updates. This diagram reflects LiveMedia's current components; NewLiveMedia-only features such as `MetricStyle` are not included.
+
+```mermaid
+flowchart LR
+    Player[Media app] -->|MediaSession and player notification| Listener[MediaNotificationListenerService]
+    Listener --> Manager[MediaStateManager]
+    Manager -->|Track and playback state| ViewModel[NotificationViewModel]
+    Artwork[AlbumArtCache] -->|Artwork and accent color| ViewModel
+    Shade[QSStateListener] -->|Optional shade visibility| ViewModel
+    Scheduler[NotificationUpdateScheduler] -->|Scheduled refresh| ViewModel
+    ViewModel -->|Build and post notification| SystemUI[Android NotificationManager and SystemUI]
+```
+
 ## 🌍 Localization
 
 LiveMedia uses the device language when available and defaults to English otherwise. The settings, setup, and app-selection UI are available in these languages:
@@ -105,9 +103,7 @@ The settings preview stays pinned while you scroll. It mirrors the current song 
 
 **Visibility:** Optionally hide the notification when Quick Settings or the notification shade is open, when playback is paused, or when another app has an active Live Update. Accessibility access is required for shade detection.
 
-**Supported media players:** LiveMedia works with Android media sessions. Built-in provider icons are available for Spotify, YouTube, YouTube Music, SoundCloud, Apple Music, Deezer, TIDAL, Amazon Music, Telegram, exteraGram, AyuGram, Netflix, Twitch, NotebookLM, Qobuz, and USB Audio Player PRO. Other compatible players can use the generic media icon. Choose which apps LiveMedia should handle in **Settings → Select Apps**.
-
-See the [provider list and package matching](app/src/main/java/com/ross/livemedia/media/MusicProvider.kt).
+**Supported media players:** View the [list of supported apps](https://github.com/RossSihovsk/LiveMedia/blob/main/app/src/main/java/com/ross/livemedia/media/MusicProvider.kt) that display their icons in the status bar pill.
 
 ## 📸 Screenshots
 
