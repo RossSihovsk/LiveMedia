@@ -125,6 +125,10 @@ LiveMedia uses the device language when available and defaults to English otherw
 | French | `fr` | Français |
 | Indonesian | `id` | Bahasa Indonesia |
 
+## 🙏 Credits
+
+Thanks to the **[LiveMedia Next fork](https://github.com/stonepulse/LiveMedia)** for its performance and notification improvements, several of which were adapted into the original LiveMedia project. Its work also inspired parts of this app's notification behavior and settings redesign.
+
 ## ⭐ Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=RossSihovsk/LiveMedia&type=date&legend=top-left)](https://www.star-history.com/#RossSihovsk/LiveMedia&type=date)
