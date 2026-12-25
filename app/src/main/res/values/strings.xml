@@ -116,4 +116,37 @@
     <string name="action_pause">Pause</string>
     <string name="action_rewind">Rewind</string>
     <string name="action_fast_forward">Fast forward</string>
+
+    <string name="section_buttons_remap">Buttons Remap</string>
+    <string name="button_slot_left">Left Button</string>
+    <string name="button_slot_middle">Middle Button</string>
+    <string name="button_slot_right">Right Button</string>
+    <string name="dialog_remap_button_title">Remap %1$s</string>
+    <string name="action_play_pause">Play / Pause</string>
+    <string name="action_seek_backward_10">Seek -10s</string>
+    <string name="action_seek_forward_10">Seek +10s</string>
+    <string name="action_output_switcher">Output Switcher</string>
+    <string name="action_seek_backward_short">-10s</string>
+    <string name="action_seek_forward_short">+10s</string>
+
+    <string name="setting_overridden_apps">Overridden Apps</string>
+    <string name="overridden_apps_none">None — using global layout for all apps</string>
+    <string name="overridden_apps_single">1 app using custom layout</string>
+    <string name="overridden_apps_multiple">%1$d apps using custom layout</string>
+    <string name="overridden_apps_empty_message">No apps have a custom button layout yet. You can set per-app overrides in App Selection.</string>
+
+    <string name="button_reset">Reset</string>
+    <string name="button_close">Close</string>
+    <string name="button_done">Done</string>
+    <string name="button_app_selection">App Selection</string>
+
+    <string name="app_button_mode_default">Default</string>
+    <string name="app_button_mode_seek_10s">Seek ±10s</string>
+    <string name="app_button_mode_track_skip">Track Skip</string>
+    <string name="app_button_mode_output">Output</string>
+    <string name="app_button_mode_default_desc">Use global Buttons Remap settings</string>
+    <string name="app_button_mode_seek_10s_desc">-10s | Play/Pause | +10s</string>
+    <string name="app_button_mode_track_skip_desc">Previous | Play/Pause | Next</string>
+    <string name="app_button_mode_output_desc">Output Switcher | Play/Pause | Next</string>
+    <string name="dialog_app_buttons_title">%1$s Buttons</string>
 </resources>

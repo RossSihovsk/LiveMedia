@@ -223,6 +223,14 @@ class MediaStateManager(
                 controls.fastForward()
                 null
             }
+            ACTION_SEEK_BACKWARD_10 -> {
+                seekByDelta(controller, -SEEK_STEP_MS, fallbackToRewind = true)
+                null
+            }
+            ACTION_SEEK_FORWARD_10 -> {
+                seekByDelta(controller, SEEK_STEP_MS, fallbackToRewind = false)
+                null
+            }
             else -> null
         }
 
@@ -261,6 +269,30 @@ class MediaStateManager(
         val up = KeyEvent(now, now + 20L, KeyEvent.ACTION_UP, keyCode, 0)
         audioManager.dispatchMediaKeyEvent(down)
         audioManager.dispatchMediaKeyEvent(up)
+    }
+
+    private fun seekByDelta(
+        controller: MediaController,
+        deltaMs: Long,
+        fallbackToRewind: Boolean
+    ) {
+        val playbackState = controller.playbackState
+        val actions = playbackState?.actions ?: currentState?.actions ?: 0L
+        val supportsSeek = actions == 0L || (actions and PlaybackState.ACTION_SEEK_TO) != 0L
+        if (!supportsSeek) {
+            if (fallbackToRewind && (actions and PlaybackState.ACTION_REWIND) != 0L) {
+                controller.transportControls.rewind()
+            } else if (!fallbackToRewind && (actions and PlaybackState.ACTION_FAST_FORWARD) != 0L) {
+                controller.transportControls.fastForward()
+            }
+            return
+        }
+
+        val currentPos = currentState?.interpolatedPosition() ?: playbackState?.position ?: 0L
+        val duration = currentState?.duration ?: 0L
+        val rawTarget = (currentPos + deltaMs).coerceAtLeast(0L)
+        val targetPos = if (duration > 0L) rawTarget.coerceAtMost(duration) else rawTarget
+        controller.transportControls.seekTo(targetPos)
     }
 
     private fun handleControllerUpdate(
@@ -306,6 +338,8 @@ class MediaStateManager(
         const val ACTION_SKIP_TO_PREVIOUS = "com.ross.livemedia.ACTION_SKIP_TO_PREVIOUS"
         const val ACTION_REWIND = "com.ross.livemedia.ACTION_REWIND"
         const val ACTION_FAST_FORWARD = "com.ross.livemedia.ACTION_FAST_FORWARD"
+        const val ACTION_SEEK_BACKWARD_10 = "com.ross.livemedia.ACTION_SEEK_BACKWARD_10"
+        const val ACTION_SEEK_FORWARD_10 = "com.ross.livemedia.ACTION_SEEK_FORWARD_10"
 
         const val REQUEST_CODE_PLAY_PAUSE = 100
         const val REQUEST_CODE_NEXT = 101
@@ -313,6 +347,10 @@ class MediaStateManager(
         const val REQUEST_CODE_MEDIA_OUTPUT = 103
         const val REQUEST_CODE_REWIND = 104
         const val REQUEST_CODE_FAST_FORWARD = 105
+        const val REQUEST_CODE_SEEK_BACKWARD_10 = 106
+        const val REQUEST_CODE_SEEK_FORWARD_10 = 107
+
+        private const val SEEK_STEP_MS = 10_000L
 
         private const val ACTION_SYSTEMUI_MEDIA_OUTPUT =
             "com.android.systemui.action.LAUNCH_MEDIA_OUTPUT_DIALOG"

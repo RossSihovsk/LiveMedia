@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 data class NotificationPreviewTrack(
+    val packageName: String = "",
     val title: String,
     val artist: String,
     val album: String,

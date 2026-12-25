@@ -108,5 +108,38 @@
     <string name="start_music_to_see_live_preview">播放音乐以查看实时预览</string>
     <string name="unknown_app">未知应用</string>
     <string name="unknown_title">未知标题</string>
+
+    <string name="section_buttons_remap">按钮重映射</string>
+    <string name="button_slot_left">左侧按钮</string>
+    <string name="button_slot_middle">中间按钮</string>
+    <string name="button_slot_right">右侧按钮</string>
+    <string name="dialog_remap_button_title">重映射%1$s</string>
+    <string name="action_play_pause">播放 / 暂停</string>
+    <string name="action_seek_backward_10">后退 10 秒</string>
+    <string name="action_seek_forward_10">快进 10 秒</string>
+    <string name="action_output_switcher">输出设备</string>
+    <string name="action_seek_backward_short">-10秒</string>
+    <string name="action_seek_forward_short">+10秒</string>
+
+    <string name="setting_overridden_apps">已覆盖的应用</string>
+    <string name="overridden_apps_none">无 — 所有应用均使用全局布局</string>
+    <string name="overridden_apps_single">1 个应用使用自定义布局</string>
+    <string name="overridden_apps_multiple">%1$d 个应用使用自定义布局</string>
+    <string name="overridden_apps_empty_message">暂无应用使用自定义按钮布局。您可以在“应用选择”中为特定应用设置覆盖。</string>
+
+    <string name="button_reset">重置</string>
+    <string name="button_close">关闭</string>
+    <string name="button_done">完成</string>
+    <string name="button_app_selection">应用选择</string>
+
+    <string name="app_button_mode_default">默认</string>
+    <string name="app_button_mode_seek_10s">快进/退 ±10秒</string>
+    <string name="app_button_mode_track_skip">切歌</string>
+    <string name="app_button_mode_output">输出</string>
+    <string name="app_button_mode_default_desc">使用全局按钮重映射设置</string>
+    <string name="app_button_mode_seek_10s_desc">-10秒 | 播放/暂停 | +10秒</string>
+    <string name="app_button_mode_track_skip_desc">上一曲 | 播放/暂停 | 下一曲</string>
+    <string name="app_button_mode_output_desc">输出设备 | 播放/暂停 | 下一曲</string>
+    <string name="dialog_app_buttons_title">%1$s 按钮</string>
 </resources>
 

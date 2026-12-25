@@ -27,6 +27,22 @@ enum class AppThemeMode {
     DARK
 }
 
+enum class NotificationActionType {
+    PREVIOUS,
+    PLAY_PAUSE,
+    NEXT,
+    SEEK_BACKWARD,
+    SEEK_FORWARD,
+    OUTPUT_SWITCHER
+}
+
+enum class AppButtonMode {
+    DEFAULT,
+    SEEK_10S,
+    TRACK_SKIP,
+    OUTPUT_AND_NEXT
+}
+
 data class SettingsSnapshot(
     val notificationStyle: NotificationCardStyle,
     val showAlbumArt: Boolean,
@@ -36,6 +52,10 @@ data class SettingsSnapshot(
     val showActionButtons: Boolean,
     val useIconOnlyActions: Boolean,
     val replacePrevWithDeviceSwitcher: Boolean,
+    val leftAction: NotificationActionType,
+    val middleAction: NotificationActionType,
+    val rightAction: NotificationActionType,
+    val appButtonOverrides: Map<String, AppButtonMode>,
     val showProgress: Boolean,
     val showMusicProvider: Boolean,
     val showTimestamp: Boolean,
@@ -48,7 +68,33 @@ data class SettingsSnapshot(
     val hideNotificationOnPause: Boolean,
     val hideOnPauseOption: HideOnPauseOption,
     val disabledPackages: Set<String>,
-)
+) {
+    fun resolveActions(packageName: String?): List<NotificationActionType> {
+        val mode = if (packageName.isNullOrBlank()) {
+            AppButtonMode.DEFAULT
+        } else {
+            appButtonOverrides[packageName] ?: AppButtonMode.DEFAULT
+        }
+        return when (mode) {
+            AppButtonMode.SEEK_10S -> listOf(
+                NotificationActionType.SEEK_BACKWARD,
+                NotificationActionType.PLAY_PAUSE,
+                NotificationActionType.SEEK_FORWARD
+            )
+            AppButtonMode.TRACK_SKIP -> listOf(
+                NotificationActionType.PREVIOUS,
+                NotificationActionType.PLAY_PAUSE,
+                NotificationActionType.NEXT
+            )
+            AppButtonMode.OUTPUT_AND_NEXT -> listOf(
+                NotificationActionType.OUTPUT_SWITCHER,
+                NotificationActionType.PLAY_PAUSE,
+                NotificationActionType.NEXT
+            )
+            AppButtonMode.DEFAULT -> listOf(leftAction, middleAction, rightAction)
+        }
+    }
+}
 
 class StorageHelper(context: Context) {
     private val preferences: SharedPreferences =
@@ -71,6 +117,10 @@ class StorageHelper(context: Context) {
         showActionButtons = showActionButtons,
         useIconOnlyActions = useIconOnlyActions,
         replacePrevWithDeviceSwitcher = replacePrevWithDeviceSwitcher,
+        leftAction = leftAction,
+        middleAction = middleAction,
+        rightAction = rightAction,
+        appButtonOverrides = appButtonOverrides,
         showProgress = showProgress,
         showMusicProvider = showMusicProvider,
         showTimestamp = showTimestamp,
@@ -130,6 +180,59 @@ class StorageHelper(context: Context) {
     var replacePrevWithDeviceSwitcher: Boolean
         get() = preferences.getBoolean(KEY_REPLACE_PREV_WITH_DEVICE_SWITCHER, false)
         set(value) = preferences.edit { putBoolean(KEY_REPLACE_PREV_WITH_DEVICE_SWITCHER, value) }
+
+    var leftAction: NotificationActionType
+        get() = readActionType(
+            KEY_LEFT_ACTION,
+            if (replacePrevWithDeviceSwitcher) NotificationActionType.OUTPUT_SWITCHER else NotificationActionType.PREVIOUS
+        )
+        set(value) = preferences.edit { putString(KEY_LEFT_ACTION, value.name) }
+
+    var middleAction: NotificationActionType
+        get() = readActionType(KEY_MIDDLE_ACTION, NotificationActionType.PLAY_PAUSE)
+        set(value) = preferences.edit { putString(KEY_MIDDLE_ACTION, value.name) }
+
+    var rightAction: NotificationActionType
+        get() = readActionType(KEY_RIGHT_ACTION, NotificationActionType.NEXT)
+        set(value) = preferences.edit { putString(KEY_RIGHT_ACTION, value.name) }
+
+    private fun readActionType(key: String, default: NotificationActionType): NotificationActionType {
+        val raw = preferences.getString(key, null) ?: return default
+        return runCatching { NotificationActionType.valueOf(raw) }.getOrDefault(default)
+    }
+
+    var appButtonOverrides: Map<String, AppButtonMode>
+        get() {
+            val raw = preferences.getStringSet(KEY_APP_BUTTON_OVERRIDES, emptySet()) ?: emptySet()
+            return raw.mapNotNull { entry ->
+                val idx = entry.indexOf('|')
+                if (idx <= 0 || idx >= entry.length - 1) return@mapNotNull null
+                val pkg = entry.substring(0, idx)
+                val mode = runCatching { AppButtonMode.valueOf(entry.substring(idx + 1)) }.getOrNull()
+                    ?: return@mapNotNull null
+                if (mode == AppButtonMode.DEFAULT) null else pkg to mode
+            }.toMap()
+        }
+        set(value) {
+            val encoded = value.entries
+                .filter { it.value != AppButtonMode.DEFAULT }
+                .map { "${it.key}|${it.value.name}" }
+                .toSet()
+            preferences.edit { putStringSet(KEY_APP_BUTTON_OVERRIDES, encoded) }
+        }
+
+    fun getAppButtonMode(packageName: String): AppButtonMode =
+        appButtonOverrides[packageName] ?: AppButtonMode.DEFAULT
+
+    fun setAppButtonMode(packageName: String, mode: AppButtonMode) {
+        val updated = appButtonOverrides.toMutableMap()
+        if (mode == AppButtonMode.DEFAULT) {
+            updated.remove(packageName)
+        } else {
+            updated[packageName] = mode
+        }
+        appButtonOverrides = updated
+    }
 
     var showProgress: Boolean
         get() = preferences.getBoolean(KEY_SHOW_PROGRESS, DEFAULT_VALUE)
@@ -220,6 +323,10 @@ class StorageHelper(context: Context) {
         private const val KEY_SHOW_ACTION_BUTTONS = "show_action_buttons"
         private const val KEY_USE_ICON_ONLY_ACTIONS = "use_icon_only_actions"
         private const val KEY_REPLACE_PREV_WITH_DEVICE_SWITCHER = "replace_prev_with_device_switcher"
+        private const val KEY_LEFT_ACTION = "left_action_button"
+        private const val KEY_MIDDLE_ACTION = "middle_action_button"
+        private const val KEY_RIGHT_ACTION = "right_action_button"
+        private const val KEY_APP_BUTTON_OVERRIDES = "app_button_overrides"
         private const val KEY_SHOW_PROGRESS = "show_progress"
         private const val KEY_SHOW_TIMESTAMP = "show_song_timestamp"
         private const val KEY_SHOW_MUSIC_PROVIDER_NAME = "show_music_provider"

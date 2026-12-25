@@ -108,5 +108,38 @@
     <string name="start_music_to_see_live_preview">Starte Musik, um die Live-Vorschau zu sehen</string>
     <string name="unknown_app">Unbekannte App</string>
     <string name="unknown_title">Unbekannter Titel</string>
+
+    <string name="section_buttons_remap">Tastenbelegung</string>
+    <string name="button_slot_left">Linke Taste</string>
+    <string name="button_slot_middle">Mittlere Taste</string>
+    <string name="button_slot_right">Rechte Taste</string>
+    <string name="dialog_remap_button_title">%1$s neu belegen</string>
+    <string name="action_play_pause">Wiedergabe / Pause</string>
+    <string name="action_seek_backward_10">10s zurück</string>
+    <string name="action_seek_forward_10">10s vor</string>
+    <string name="action_output_switcher">Ausgabegerät</string>
+    <string name="action_seek_backward_short">-10s</string>
+    <string name="action_seek_forward_short">+10s</string>
+
+    <string name="setting_overridden_apps">Überschriebene Apps</string>
+    <string name="overridden_apps_none">Keine — globales Layout für alle Apps</string>
+    <string name="overridden_apps_single">1 App mit eigenem Layout</string>
+    <string name="overridden_apps_multiple">%1$d Apps mit eigenem Layout</string>
+    <string name="overridden_apps_empty_message">Noch keine Apps mit eigenem Tastenlayout. Du kannst in der App-Auswahl Ausnahmen festlegen.</string>
+
+    <string name="button_reset">Zurücksetzen</string>
+    <string name="button_close">Schließen</string>
+    <string name="button_done">Fertig</string>
+    <string name="button_app_selection">App-Auswahl</string>
+
+    <string name="app_button_mode_default">Standard</string>
+    <string name="app_button_mode_seek_10s">Spulen ±10s</string>
+    <string name="app_button_mode_track_skip">Titelwechsel</string>
+    <string name="app_button_mode_output">Ausgabe</string>
+    <string name="app_button_mode_default_desc">Globale Tastenbelegung verwenden</string>
+    <string name="app_button_mode_seek_10s_desc">-10s | Wiedergabe/Pause | +10s</string>
+    <string name="app_button_mode_track_skip_desc">Zurück | Wiedergabe/Pause | Weiter</string>
+    <string name="app_button_mode_output_desc">Ausgabegerät | Wiedergabe/Pause | Weiter</string>
+    <string name="dialog_app_buttons_title">%1$s Tasten</string>
 </resources>
 

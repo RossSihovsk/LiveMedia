@@ -108,4 +108,37 @@
     <string name="start_music_to_see_live_preview">Putar musik untuk melihat pratinjau langsung</string>
     <string name="unknown_app">Aplikasi tidak dikenal</string>
     <string name="unknown_title">Judul tidak dikenal</string>
+
+    <string name="section_buttons_remap">Pemetaan Tombol</string>
+    <string name="button_slot_left">Tombol Kiri</string>
+    <string name="button_slot_middle">Tombol Tengah</string>
+    <string name="button_slot_right">Tombol Kanan</string>
+    <string name="dialog_remap_button_title">Petakan %1$s</string>
+    <string name="action_play_pause">Putar / Jeda</string>
+    <string name="action_seek_backward_10">Mundur 10d</string>
+    <string name="action_seek_forward_10">Maju 10d</string>
+    <string name="action_output_switcher">Pengalih Output</string>
+    <string name="action_seek_backward_short">-10d</string>
+    <string name="action_seek_forward_short">+10d</string>
+
+    <string name="setting_overridden_apps">Aplikasi Kustom</string>
+    <string name="overridden_apps_none">Tidak ada — gunakan tata letak global</string>
+    <string name="overridden_apps_single">1 aplikasi dengan tata letak kustom</string>
+    <string name="overridden_apps_multiple">%1$d aplikasi dengan tata letak kustom</string>
+    <string name="overridden_apps_empty_message">Belum ada aplikasi dengan tata letak tombol kustom. Anda dapat mengaturnya di Pilihan Aplikasi.</string>
+
+    <string name="button_reset">Reset</string>
+    <string name="button_close">Tutup</string>
+    <string name="button_done">Selesai</string>
+    <string name="button_app_selection">Pilihan Aplikasi</string>
+
+    <string name="app_button_mode_default">Default</string>
+    <string name="app_button_mode_seek_10s">Geser ±10d</string>
+    <string name="app_button_mode_track_skip">Lewati Trek</string>
+    <string name="app_button_mode_output">Output</string>
+    <string name="app_button_mode_default_desc">Gunakan pengaturan Pemetaan Tombol global</string>
+    <string name="app_button_mode_seek_10s_desc">-10d | Putar/Jeda | +10d</string>
+    <string name="app_button_mode_track_skip_desc">Sebelumnya | Putar/Jeda | Berikutnya</string>
+    <string name="app_button_mode_output_desc">Pengalih Output | Putar/Jeda | Berikutnya</string>
+    <string name="dialog_app_buttons_title">Tombol %1$s</string>
 </resources>

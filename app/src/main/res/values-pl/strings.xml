@@ -108,5 +108,38 @@
     <string name="start_music_to_see_live_preview">Odtwórz muzykę, aby zobaczyć podgląd na żywo</string>
     <string name="unknown_app">Nieznana aplikacja</string>
     <string name="unknown_title">Nieznany tytuł</string>
+
+    <string name="section_buttons_remap">Mapowanie przycisków</string>
+    <string name="button_slot_left">Lewy przycisk</string>
+    <string name="button_slot_middle">Środkowy przycisk</string>
+    <string name="button_slot_right">Prawy przycisk</string>
+    <string name="dialog_remap_button_title">Zmień: %1$s</string>
+    <string name="action_play_pause">Odtwórz / Pauza</string>
+    <string name="action_seek_backward_10">Cofnij o 10s</string>
+    <string name="action_seek_forward_10">Przewiń o 10s</string>
+    <string name="action_output_switcher">Urządzenie wyjściowe</string>
+    <string name="action_seek_backward_short">-10s</string>
+    <string name="action_seek_forward_short">+10s</string>
+
+    <string name="setting_overridden_apps">Nadpisane aplikacje</string>
+    <string name="overridden_apps_none">Brak — globalny układ dla wszystkich aplikacji</string>
+    <string name="overridden_apps_single">1 aplikacja z własnym układem</string>
+    <string name="overridden_apps_multiple">%1$d aplikacje z własnym układem</string>
+    <string name="overridden_apps_empty_message">Brak aplikacji z własnym układem przycisków. Możesz ustawić wyjątki w Wyborze aplikacji.</string>
+
+    <string name="button_reset">Resetuj</string>
+    <string name="button_close">Zamknij</string>
+    <string name="button_done">Gotowe</string>
+    <string name="button_app_selection">Wybór aplikacji</string>
+
+    <string name="app_button_mode_default">Domyślne</string>
+    <string name="app_button_mode_seek_10s">Przewijanie ±10s</string>
+    <string name="app_button_mode_track_skip">Zmiana utworu</string>
+    <string name="app_button_mode_output">Wyjście</string>
+    <string name="app_button_mode_default_desc">Użyj globalnych ustawień przycisków</string>
+    <string name="app_button_mode_seek_10s_desc">-10s | Odtwórz/Pauza | +10s</string>
+    <string name="app_button_mode_track_skip_desc">Poprzedni | Odtwórz/Pauza | Następny</string>
+    <string name="app_button_mode_output_desc">Wyjście audio | Odtwórz/Pauza | Następny</string>
+    <string name="dialog_app_buttons_title">Przyciski: %1$s</string>
 </resources>
 

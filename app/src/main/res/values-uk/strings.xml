@@ -107,5 +107,38 @@
     <string name="start_music_to_see_live_preview">Увімкніть музику, щоб побачити попередній перегляд наживо</string>
     <string name="unknown_app">Невідома програма</string>
     <string name="unknown_title">Невідома назва</string>
+
+    <string name="section_buttons_remap">Перепризначення кнопок</string>
+    <string name="button_slot_left">Ліва кнопка</string>
+    <string name="button_slot_middle">Середня кнопка</string>
+    <string name="button_slot_right">Права кнопка</string>
+    <string name="dialog_remap_button_title">Змінити: %1$s</string>
+    <string name="action_play_pause">Відтворення / Пауза</string>
+    <string name="action_seek_backward_10">Назад на 10 с</string>
+    <string name="action_seek_forward_10">Вперед на 10 с</string>
+    <string name="action_output_switcher">Пристрій виведення</string>
+    <string name="action_seek_backward_short">-10с</string>
+    <string name="action_seek_forward_short">+10с</string>
+
+    <string name="setting_overridden_apps">Перевизначені програми</string>
+    <string name="overridden_apps_none">Немає — глобальна схема для всіх програм</string>
+    <string name="overridden_apps_single">1 програма з власною схемою</string>
+    <string name="overridden_apps_multiple">%1$d програм із власною схемою</string>
+    <string name="overridden_apps_empty_message">Ще немає програм із власною схемою кнопок. Ви можете налаштувати їх у Виборі програм.</string>
+
+    <string name="button_reset">Скинути</string>
+    <string name="button_close">Закрити</string>
+    <string name="button_done">Готово</string>
+    <string name="button_app_selection">Вибір програм</string>
+
+    <string name="app_button_mode_default">За замовчуванням</string>
+    <string name="app_button_mode_seek_10s">Перемотка ±10с</string>
+    <string name="app_button_mode_track_skip">Перемикання треків</string>
+    <string name="app_button_mode_output">Виведення</string>
+    <string name="app_button_mode_default_desc">Використовувати глобальні налаштування кнопок</string>
+    <string name="app_button_mode_seek_10s_desc">-10с | Відтв./Пауза | +10с</string>
+    <string name="app_button_mode_track_skip_desc">Попередній | Відтв./Пауза | Наступний</string>
+    <string name="app_button_mode_output_desc">Пристрій виведення | Відтв./Пауза | Наступний</string>
+    <string name="dialog_app_buttons_title">Кнопки: %1$s</string>
 </resources>
 

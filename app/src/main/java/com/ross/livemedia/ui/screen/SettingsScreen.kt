@@ -26,10 +26,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -46,6 +50,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -58,9 +63,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.ross.livemedia.R
+import com.ross.livemedia.storage.AppButtonMode
 import com.ross.livemedia.storage.HideOnPauseOption
+import com.ross.livemedia.storage.NotificationActionType
 import com.ross.livemedia.storage.PillContent
 import com.ross.livemedia.storage.SettingsSnapshot
 import com.ross.livemedia.storage.StorageHelper
@@ -68,6 +76,8 @@ import com.ross.livemedia.notification.NotificationPreviewState
 import com.ross.livemedia.notification.NotificationPreviewTrack
 import com.ross.livemedia.utils.formatTime
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 @OptIn(ExperimentalFoundationApi::class)
@@ -81,7 +91,11 @@ fun SettingsScreen(
     val showArtistName = remember { mutableStateOf(storageHelper.showArtistName) }
     val showAlbumName = remember { mutableStateOf(storageHelper.showAlbumName) }
     val showActionButtons = remember { mutableStateOf(storageHelper.showActionButtons) }
-    val replacePrevWithDeviceSwitcher = remember { mutableStateOf(storageHelper.replacePrevWithDeviceSwitcher) }
+    val leftAction = remember { mutableStateOf(storageHelper.leftAction) }
+    val middleAction = remember { mutableStateOf(storageHelper.middleAction) }
+    val rightAction = remember { mutableStateOf(storageHelper.rightAction) }
+    var editingSlot by remember { mutableStateOf<ButtonSlot?>(null) }
+    var showOverriddenAppsDialog by remember { mutableStateOf(false) }
     val showProgress = remember { mutableStateOf(storageHelper.showProgress) }
     val showMusicProvider = remember { mutableStateOf(storageHelper.showMusicProvider) }
     val showTimestamp = remember { mutableStateOf(storageHelper.showTimestamp) }
@@ -197,19 +211,6 @@ fun SettingsScreen(
                 onCheckedChange = { storageHelper.showActionButtons = it }
             )
 
-            AnimatedVisibility(
-                visible = showActionButtons.value,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
-            ) {
-                SettingToggle(
-                    label = stringResource(R.string.setting_replace_prev_with_device_switcher),
-                    description = stringResource(R.string.setting_replace_prev_with_device_switcher_desc),
-                    checkedState = replacePrevWithDeviceSwitcher,
-                    onCheckedChange = { storageHelper.replacePrevWithDeviceSwitcher = it }
-                )
-            }
-
             SettingToggle(
                 label = stringResource(R.string.setting_show_progress),
                 description = stringResource(R.string.setting_show_progress_desc),
@@ -230,6 +231,38 @@ fun SettingsScreen(
                 checkedState = showTimestamp,
                 onCheckedChange = { storageHelper.showTimestamp = it }
             )
+            }
+
+            AnimatedVisibility(
+                visible = showActionButtons.value,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    SectionHeader(stringResource(R.string.section_buttons_remap))
+                    ExpressiveSettingsGroup {
+                        ButtonRemapRow(
+                            slotLabel = stringResource(R.string.button_slot_left),
+                            selectedAction = leftAction.value,
+                            onClick = { editingSlot = ButtonSlot.LEFT }
+                        )
+                        ButtonRemapRow(
+                            slotLabel = stringResource(R.string.button_slot_middle),
+                            selectedAction = middleAction.value,
+                            onClick = { editingSlot = ButtonSlot.MIDDLE }
+                        )
+                        ButtonRemapRow(
+                            slotLabel = stringResource(R.string.button_slot_right),
+                            selectedAction = rightAction.value,
+                            onClick = { editingSlot = ButtonSlot.RIGHT }
+                        )
+                        OverriddenAppsRow(
+                            overrides = previewSnapshot.appButtonOverrides,
+                            onClick = { showOverriddenAppsDialog = true },
+                            showDivider = false
+                        )
+                    }
+                }
             }
 
             SectionHeader(stringResource(R.string.section_visibility))
@@ -396,6 +429,51 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+
+    val activeSlot = editingSlot
+    if (activeSlot != null) {
+        val currentSelection = when (activeSlot) {
+            ButtonSlot.LEFT -> leftAction.value
+            ButtonSlot.MIDDLE -> middleAction.value
+            ButtonSlot.RIGHT -> rightAction.value
+        }
+        ButtonActionPickerDialog(
+            slot = activeSlot,
+            selectedAction = currentSelection,
+            onSelect = { chosen ->
+                when (activeSlot) {
+                    ButtonSlot.LEFT -> {
+                        leftAction.value = chosen
+                        storageHelper.leftAction = chosen
+                    }
+                    ButtonSlot.MIDDLE -> {
+                        middleAction.value = chosen
+                        storageHelper.middleAction = chosen
+                    }
+                    ButtonSlot.RIGHT -> {
+                        rightAction.value = chosen
+                        storageHelper.rightAction = chosen
+                    }
+                }
+                editingSlot = null
+            },
+            onDismiss = { editingSlot = null }
+        )
+    }
+
+    if (showOverriddenAppsDialog) {
+        OverriddenAppsDialog(
+            overrides = previewSnapshot.appButtonOverrides,
+            onResetApp = { packageName ->
+                storageHelper.setAppButtonMode(packageName, AppButtonMode.DEFAULT)
+            },
+            onOpenAppSelection = {
+                showOverriddenAppsDialog = false
+                onNavigateToAppSelection()
+            },
+            onDismiss = { showOverriddenAppsDialog = false }
+        )
     }
 }
 
@@ -604,48 +682,34 @@ private fun LivePreviewCard(snapshot: SettingsSnapshot, track: NotificationPrevi
                     }
 
                     if (snapshot.showActionButtons) {
+                        val previewActions = snapshot.resolveActions(track?.packageName)
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            if (snapshot.replacePrevWithDeviceSwitcher) {
-                                Surface(
-                                    modifier = Modifier.weight(1f).height(48.dp),
-                                    shape = CircleShape,
-                                    color = Color(0xFF303033)
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
+                            previewActions.forEach { actionType ->
+                                val iconRes = actionIconRes(actionType, isPlaying = track?.isPlaying != false)
+                                if (actionType == NotificationActionType.PLAY_PAUSE) {
+                                    Button(
+                                        onClick = {},
+                                        modifier = Modifier.weight(1.35f).height(48.dp),
+                                        shape = CircleShape,
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = Color(0xFFE4C9BA),
+                                            contentColor = Color(0xFF30241F)
+                                        )
+                                    ) {
                                         Icon(
-                                            painter = androidx.compose.ui.res.painterResource(R.drawable.ic_cast),
+                                            painter = androidx.compose.ui.res.painterResource(iconRes),
                                             contentDescription = null,
-                                            tint = Color(0xFFE6E1E5),
-                                            modifier = Modifier.size(22.dp)
+                                            modifier = Modifier.size(20.dp)
                                         )
                                     }
+                                } else {
+                                    PreviewAction(iconRes, Modifier.weight(1f))
                                 }
-                            } else {
-                                PreviewAction(R.drawable.ic_skip_previous_rounded, Modifier.weight(1f))
                             }
-                            Button(
-                                onClick = {},
-                                modifier = Modifier.weight(1.35f).height(48.dp),
-                                shape = CircleShape,
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = Color(0xFFE4C9BA),
-                                    contentColor = Color(0xFF30241F)
-                                )
-                            ) {
-                                Icon(
-                                    painter = androidx.compose.ui.res.painterResource(
-                                        if (track?.isPlaying == false) R.drawable.ic_play_rounded
-                                        else R.drawable.ic_pause_rounded
-                                    ),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                            PreviewAction(R.drawable.ic_skip_next_rounded, Modifier.weight(1f))
                         }
                     }
                 }
@@ -801,6 +865,348 @@ fun SubOption(
     }
 }
 
+private enum class ButtonSlot(val titleRes: Int) {
+    LEFT(R.string.button_slot_left),
+    MIDDLE(R.string.button_slot_middle),
+    RIGHT(R.string.button_slot_right)
+}
+
+private fun actionDisplayNameRes(action: NotificationActionType): Int = when (action) {
+    NotificationActionType.PREVIOUS -> R.string.action_previous
+    NotificationActionType.PLAY_PAUSE -> R.string.action_play_pause
+    NotificationActionType.NEXT -> R.string.action_next
+    NotificationActionType.SEEK_BACKWARD -> R.string.action_seek_backward_10
+    NotificationActionType.SEEK_FORWARD -> R.string.action_seek_forward_10
+    NotificationActionType.OUTPUT_SWITCHER -> R.string.action_output_switcher
+}
+
+private fun actionIconRes(action: NotificationActionType, isPlaying: Boolean = true): Int = when (action) {
+    NotificationActionType.PREVIOUS -> R.drawable.ic_skip_previous_rounded
+    NotificationActionType.PLAY_PAUSE -> if (isPlaying) R.drawable.ic_pause_rounded else R.drawable.ic_play_rounded
+    NotificationActionType.NEXT -> R.drawable.ic_skip_next_rounded
+    NotificationActionType.SEEK_BACKWARD -> R.drawable.ic_replay_10_rounded
+    NotificationActionType.SEEK_FORWARD -> R.drawable.ic_forward_30_rounded
+    NotificationActionType.OUTPUT_SWITCHER -> R.drawable.ic_cast
+}
+
+@Composable
+private fun ButtonRemapRow(
+    slotLabel: String,
+    selectedAction: NotificationActionType,
+    onClick: () -> Unit,
+    showDivider: Boolean = true
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = slotLabel,
+                color = Color.White,
+                fontSize = 18.sp,
+                style = MaterialTheme.typography.titleMedium
+            )
+            Spacer(modifier = Modifier.padding(top = 2.dp))
+            Text(
+                text = stringResource(actionDisplayNameRes(selectedAction)),
+                color = Color(0xFFCCCCCC),
+                fontSize = 14.sp,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Surface(
+                shape = CircleShape,
+                color = Color(0xFF303033),
+                modifier = Modifier.size(36.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        painter = androidx.compose.ui.res.painterResource(actionIconRes(selectedAction)),
+                        contentDescription = null,
+                        tint = Color(0xFFE6E1E5),
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = Color(0xFF888888)
+            )
+        }
+    }
+
+    if (showDivider) {
+        HorizontalDivider(
+            modifier = Modifier.padding(horizontal = 0.dp),
+            thickness = 1.dp,
+            color = Color(0xFF333333)
+        )
+    }
+}
+
+@Composable
+private fun ButtonActionPickerDialog(
+    slot: ButtonSlot,
+    selectedAction: NotificationActionType,
+    onSelect: (NotificationActionType) -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Color(0xFF1D1D20),
+        titleContentColor = Color.White,
+        textContentColor = Color.White,
+        title = {
+            Text(
+                text = stringResource(R.string.dialog_remap_button_title, stringResource(slot.titleRes)),
+                style = MaterialTheme.typography.titleLarge
+            )
+        },
+        text = {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                NotificationActionType.entries.forEachIndexed { index, action ->
+                    if (index > 0) {
+                        HorizontalDivider(thickness = 1.dp, color = Color(0xFF333333))
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onSelect(action) }
+                            .padding(vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Icon(
+                                painter = androidx.compose.ui.res.painterResource(actionIconRes(action)),
+                                contentDescription = null,
+                                tint = Color(0xFFE6E1E5),
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Text(
+                                text = stringResource(actionDisplayNameRes(action)),
+                                color = Color.White,
+                                fontSize = 16.sp
+                            )
+                        }
+                        RadioButton(
+                            selected = action == selectedAction,
+                            onClick = { onSelect(action) },
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = Color.White,
+                                unselectedColor = Color(0xFF666666)
+                            )
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = onDismiss,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF303033),
+                    contentColor = Color.White
+                )
+            ) {
+                Text(stringResource(R.string.button_close))
+            }
+        }
+    )
+}
+
+private fun overriddenModeLabelRes(mode: AppButtonMode): Int = when (mode) {
+    AppButtonMode.DEFAULT -> R.string.app_button_mode_default
+    AppButtonMode.SEEK_10S -> R.string.app_button_mode_seek_10s
+    AppButtonMode.TRACK_SKIP -> R.string.app_button_mode_track_skip
+    AppButtonMode.OUTPUT_AND_NEXT -> R.string.app_button_mode_output
+}
+
+@Composable
+private fun OverriddenAppsRow(
+    overrides: Map<String, AppButtonMode>,
+    onClick: () -> Unit,
+    showDivider: Boolean = true
+) {
+    val count = overrides.size
+    val subtitle = when (count) {
+        0 -> stringResource(R.string.overridden_apps_none)
+        1 -> stringResource(R.string.overridden_apps_single)
+        else -> stringResource(R.string.overridden_apps_multiple, count)
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = stringResource(R.string.setting_overridden_apps),
+                color = Color.White,
+                fontSize = 18.sp,
+                style = MaterialTheme.typography.titleMedium
+            )
+            Spacer(modifier = Modifier.padding(top = 2.dp))
+            Text(
+                text = subtitle,
+                color = Color(0xFFCCCCCC),
+                fontSize = 14.sp,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = Color(0xFF888888)
+        )
+    }
+
+    if (showDivider) {
+        HorizontalDivider(
+            modifier = Modifier.padding(horizontal = 0.dp),
+            thickness = 1.dp,
+            color = Color(0xFF333333)
+        )
+    }
+}
+
+@Composable
+private fun OverriddenAppsDialog(
+    overrides: Map<String, AppButtonMode>,
+    onResetApp: (String) -> Unit,
+    onOpenAppSelection: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val packageManager = LocalContext.current.packageManager
+    val resolvedEntries by produceState(
+        overrides.map { (pkg, mode) -> Triple(pkg, pkg, mode) },
+        overrides,
+        packageManager
+    ) {
+        value = overrides.map { (pkg, mode) -> Triple(pkg, pkg, mode) }
+        value = withContext(Dispatchers.IO) {
+            overrides.entries.map { (pkg, mode) ->
+                val label = runCatching {
+                    val appInfo = packageManager.getApplicationInfo(pkg, 0)
+                    packageManager.getApplicationLabel(appInfo).toString()
+                }.getOrDefault(pkg)
+                Triple(pkg, label, mode)
+            }.sortedBy { it.second.lowercase() }
+        }
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Color(0xFF1D1D20),
+        titleContentColor = Color.White,
+        textContentColor = Color.White,
+        title = {
+            Text(
+                text = stringResource(R.string.setting_overridden_apps),
+                style = MaterialTheme.typography.titleLarge
+            )
+        },
+        text = {
+            if (resolvedEntries.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.overridden_apps_empty_message),
+                    color = Color(0xFFCCCCCC),
+                    fontSize = 14.sp
+                )
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 400.dp)
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    resolvedEntries.forEachIndexed { index, (pkg, appName, mode) ->
+                        if (index > 0) {
+                            HorizontalDivider(thickness = 1.dp, color = Color(0xFF333333))
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                                Text(
+                                    text = appName,
+                                    color = Color.White,
+                                    fontSize = 16.sp
+                                )
+                                Text(
+                                    text = stringResource(overriddenModeLabelRes(mode)),
+                                    color = Color(0xFFE4C9BA),
+                                    fontSize = 13.sp
+                                )
+                            }
+                            Button(
+                                onClick = { onResetApp(pkg) },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = Color(0xFF303033),
+                                    contentColor = Color.White
+                                )
+                            ) {
+                                Text(stringResource(R.string.button_reset))
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        dismissButton = {
+            Button(
+                onClick = onOpenAppSelection,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF303033),
+                    contentColor = Color.White
+                )
+            ) {
+                Text(stringResource(R.string.button_app_selection))
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = onDismiss,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFE4C9BA),
+                    contentColor = Color(0xFF30241F)
+                )
+            ) {
+                Text(stringResource(R.string.button_done))
+            }
+        }
+    )
+}
+
 @Composable
 fun SectionHeader(title: String) {
     Column(
@@ -870,3 +1276,4 @@ fun PillContentOption(
         )
     }
 }
+

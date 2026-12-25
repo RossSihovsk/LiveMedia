@@ -108,5 +108,38 @@
     <string name="start_music_to_see_live_preview">Reproduce música para ver la vista previa en vivo</string>
     <string name="unknown_app">Aplicación desconocida</string>
     <string name="unknown_title">Título desconocido</string>
+
+    <string name="section_buttons_remap">Reasignar botones</string>
+    <string name="button_slot_left">Botón izquierdo</string>
+    <string name="button_slot_middle">Botón central</string>
+    <string name="button_slot_right">Botón derecho</string>
+    <string name="dialog_remap_button_title">Reasignar %1$s</string>
+    <string name="action_play_pause">Reproducir / Pausar</string>
+    <string name="action_seek_backward_10">Retroceder 10s</string>
+    <string name="action_seek_forward_10">Avanzar 10s</string>
+    <string name="action_output_switcher">Selector de salida</string>
+    <string name="action_seek_backward_short">-10s</string>
+    <string name="action_seek_forward_short">+10s</string>
+
+    <string name="setting_overridden_apps">Apps personalizadas</string>
+    <string name="overridden_apps_none">Ninguna — usando diseño global</string>
+    <string name="overridden_apps_single">1 app con diseño personalizado</string>
+    <string name="overridden_apps_multiple">%1$d apps con diseño personalizado</string>
+    <string name="overridden_apps_empty_message">Aún no hay apps con diseño personalizado. Puedes configurar excepciones en Selección de apps.</string>
+
+    <string name="button_reset">Restablecer</string>
+    <string name="button_close">Cerrar</string>
+    <string name="button_done">Listo</string>
+    <string name="button_app_selection">Selección de apps</string>
+
+    <string name="app_button_mode_default">Por defecto</string>
+    <string name="app_button_mode_seek_10s">Saltar ±10s</string>
+    <string name="app_button_mode_track_skip">Cambiar pista</string>
+    <string name="app_button_mode_output">Salida</string>
+    <string name="app_button_mode_default_desc">Usar configuración global de botones</string>
+    <string name="app_button_mode_seek_10s_desc">-10s | Reproducir/Pausar | +10s</string>
+    <string name="app_button_mode_track_skip_desc">Anterior | Reproducir/Pausar | Siguiente</string>
+    <string name="app_button_mode_output_desc">Salida | Reproducir/Pausar | Siguiente</string>
+    <string name="dialog_app_buttons_title">Botones de %1$s</string>
 </resources>
 

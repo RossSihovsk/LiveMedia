@@ -108,5 +108,38 @@
     <string name="start_music_to_see_live_preview">音楽を再生するとライブプレビューが表示されます</string>
     <string name="unknown_app">不明なアプリ</string>
     <string name="unknown_title">不明なタイトル</string>
+
+    <string name="section_buttons_remap">ボタンの再割り当て</string>
+    <string name="button_slot_left">左ボタン</string>
+    <string name="button_slot_middle">中央ボタン</string>
+    <string name="button_slot_right">右ボタン</string>
+    <string name="dialog_remap_button_title">%1$s を変更</string>
+    <string name="action_play_pause">再生 / 一時停止</string>
+    <string name="action_seek_backward_10">10秒戻す</string>
+    <string name="action_seek_forward_10">10秒進める</string>
+    <string name="action_output_switcher">出力切り替え</string>
+    <string name="action_seek_backward_short">-10秒</string>
+    <string name="action_seek_forward_short">+10秒</string>
+
+    <string name="setting_overridden_apps">個別設定のアプリ</string>
+    <string name="overridden_apps_none">なし — すべてのアプリで共通レイアウト</string>
+    <string name="overridden_apps_single">1個のアプリでカスタムレイアウト</string>
+    <string name="overridden_apps_multiple">%1$d個のアプリでカスタムレイアウト</string>
+    <string name="overridden_apps_empty_message">カスタムレイアウトのアプリはまだありません。アプリ選択から個別に設定できます。</string>
+
+    <string name="button_reset">リセット</string>
+    <string name="button_close">閉じる</string>
+    <string name="button_done">完了</string>
+    <string name="button_app_selection">アプリ選択</string>
+
+    <string name="app_button_mode_default">デフォルト</string>
+    <string name="app_button_mode_seek_10s">シーク ±10秒</string>
+    <string name="app_button_mode_track_skip">トラック移動</string>
+    <string name="app_button_mode_output">出力</string>
+    <string name="app_button_mode_default_desc">全体のボタン設定を使用</string>
+    <string name="app_button_mode_seek_10s_desc">-10秒 | 再生/一時停止 | +10秒</string>
+    <string name="app_button_mode_track_skip_desc">前へ | 再生/一時停止 | 次へ</string>
+    <string name="app_button_mode_output_desc">出力切り替え | 再生/一時停止 | 次へ</string>
+    <string name="dialog_app_buttons_title">%1$s のボタン</string>
 </resources>
 

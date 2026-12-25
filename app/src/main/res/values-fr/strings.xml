@@ -108,5 +108,38 @@
     <string name="start_music_to_see_live_preview">Lancez la musique pour voir l’aperçu en direct</string>
     <string name="unknown_app">Application inconnue</string>
     <string name="unknown_title">Titre inconnu</string>
+
+    <string name="section_buttons_remap">Réassigner les boutons</string>
+    <string name="button_slot_left">Bouton gauche</string>
+    <string name="button_slot_middle">Bouton central</string>
+    <string name="button_slot_right">Bouton droit</string>
+    <string name="dialog_remap_button_title">Réassigner %1$s</string>
+    <string name="action_play_pause">Lecture / Pause</string>
+    <string name="action_seek_backward_10">Reculer de 10s</string>
+    <string name="action_seek_forward_10">Avancer de 10s</string>
+    <string name="action_output_switcher">Sortie audio</string>
+    <string name="action_seek_backward_short">-10s</string>
+    <string name="action_seek_forward_short">+10s</string>
+
+    <string name="setting_overridden_apps">Applications personnalisées</string>
+    <string name="overridden_apps_none">Aucune — disposition globale pour toutes</string>
+    <string name="overridden_apps_single">1 application personnalisée</string>
+    <string name="overridden_apps_multiple">%1$d applications personnalisées</string>
+    <string name="overridden_apps_empty_message">Aucune application n’a encore de disposition personnalisée. Vous pouvez en définir dans Sélection des applications.</string>
+
+    <string name="button_reset">Réinitialiser</string>
+    <string name="button_close">Fermer</string>
+    <string name="button_done">Terminé</string>
+    <string name="button_app_selection">Sélection des applications</string>
+
+    <string name="app_button_mode_default">Par défaut</string>
+    <string name="app_button_mode_seek_10s">Saut ±10s</string>
+    <string name="app_button_mode_track_skip">Piste</string>
+    <string name="app_button_mode_output">Sortie</string>
+    <string name="app_button_mode_default_desc">Utiliser les réglages globaux</string>
+    <string name="app_button_mode_seek_10s_desc">-10s | Lecture/Pause | +10s</string>
+    <string name="app_button_mode_track_skip_desc">Précédent | Lecture/Pause | Suivant</string>
+    <string name="app_button_mode_output_desc">Sortie audio | Lecture/Pause | Suivant</string>
+    <string name="dialog_app_buttons_title">Boutons pour %1$s</string>
 </resources>
 

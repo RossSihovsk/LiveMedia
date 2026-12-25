@@ -108,5 +108,38 @@
     <string name="start_music_to_see_live_preview">लाइव प्रीव्यू देखने के लिए संगीत चलाएँ</string>
     <string name="unknown_app">अनजान ऐप</string>
     <string name="unknown_title">अनजान शीर्षक</string>
+
+    <string name="section_buttons_remap">बटन रीमैप</string>
+    <string name="button_slot_left">बायाँ बटन</string>
+    <string name="button_slot_middle">मध्य बटन</string>
+    <string name="button_slot_right">दायाँ बटन</string>
+    <string name="dialog_remap_button_title">%1$s रीमैप करें</string>
+    <string name="action_play_pause">चलाएँ / रोकें</string>
+    <string name="action_seek_backward_10">10 सेकंड पीछे</string>
+    <string name="action_seek_forward_10">10 सेकंड आगे</string>
+    <string name="action_output_switcher">आउटपुट स्विचर</string>
+    <string name="action_seek_backward_short">-10s</string>
+    <string name="action_seek_forward_short">+10s</string>
+
+    <string name="setting_overridden_apps">कस्टमाइज़ किए गए ऐप्स</string>
+    <string name="overridden_apps_none">कोई नहीं — सभी ऐप्स के लिए ग्लोबल लेआउट</string>
+    <string name="overridden_apps_single">1 ऐप कस्टम लेआउट उपयोग कर रहा है</string>
+    <string name="overridden_apps_multiple">%1$d ऐप्स कस्टम लेआउट उपयोग कर रहे हैं</string>
+    <string name="overridden_apps_empty_message">अभी किसी ऐप का कस्टम बटन लेआउट नहीं है। आप ऐप चयन में जाकर इसे सेट कर सकते हैं।</string>
+
+    <string name="button_reset">रीसेट</string>
+    <string name="button_close">बंद करें</string>
+    <string name="button_done">हो गया</string>
+    <string name="button_app_selection">ऐप चयन</string>
+
+    <string name="app_button_mode_default">डिफ़ॉल्ट</string>
+    <string name="app_button_mode_seek_10s">सीक ±10s</string>
+    <string name="app_button_mode_track_skip">ट्रैक बदलें</string>
+    <string name="app_button_mode_output">आउटपुट</string>
+    <string name="app_button_mode_default_desc">ग्लोबल बटन रीमैप सेटिंग्स उपयोग करें</string>
+    <string name="app_button_mode_seek_10s_desc">-10s | चलाएँ/रोकें | +10s</string>
+    <string name="app_button_mode_track_skip_desc">पिछला | चलाएँ/रोकें | अगला</string>
+    <string name="app_button_mode_output_desc">आउटपुट स्विचर | चलाएँ/रोकें | अगला</string>
+    <string name="dialog_app_buttons_title">%1$s बटन</string>
 </resources>
 

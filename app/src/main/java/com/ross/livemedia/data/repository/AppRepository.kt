@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
 import com.ross.livemedia.media.MusicProvider
+import com.ross.livemedia.storage.AppButtonMode
 import com.ross.livemedia.storage.StorageHelper
 
 data class AppInfo(
@@ -15,6 +16,7 @@ data class AppInfo(
     val packageName: String,
     val isEnabled: Boolean,
     val isMediaApp: Boolean,
+    val buttonMode: AppButtonMode = AppButtonMode.DEFAULT,
 )
 
 class AppRepository(
@@ -45,6 +47,7 @@ class AppRepository(
         val resolvedInfoList = packageManager.queryIntentActivities(launcherIntent, 0)
         val seenPackages = HashSet<String>(resolvedInfoList.size)
         val disabled = storageHelper.disabledPackages
+        val buttonOverrides = storageHelper.appButtonOverrides
 
         return resolvedInfoList
             .mapNotNull { resolveInfo ->
@@ -65,6 +68,7 @@ class AppRepository(
                         packageName = packageName,
                         isEnabled = !disabled.contains(packageName),
                         isMediaApp = isMedia,
+                        buttonMode = buttonOverrides[packageName] ?: AppButtonMode.DEFAULT,
                     )
                 } catch (_: Exception) {
                     null
@@ -93,6 +97,10 @@ class AppRepository(
 
     fun setAllAppsEnabled(packageNames: List<String>, enabled: Boolean) {
         storageHelper.setAllAppsEnabled(packageNames, enabled)
+    }
+
+    fun setAppButtonMode(packageName: String, mode: AppButtonMode) {
+        storageHelper.setAppButtonMode(packageName, mode)
     }
 
     companion object {

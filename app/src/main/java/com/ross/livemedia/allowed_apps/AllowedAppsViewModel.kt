@@ -6,6 +6,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.ross.livemedia.data.repository.AppInfo
 import com.ross.livemedia.data.repository.AppRepository
+import com.ross.livemedia.storage.AppButtonMode
 import com.ross.livemedia.storage.StorageHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,6 +37,9 @@ class AllowedAppsViewModel(application: Application) : AndroidViewModel(applicat
 
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
+
+    private val _editingApp = MutableStateFlow<AppInfo?>(null)
+    val editingApp: StateFlow<AppInfo?> = _editingApp.asStateFlow()
 
     val uiState: StateFlow<List<AppInfo>> = combine(
         _allApps,
@@ -102,5 +106,21 @@ class AllowedAppsViewModel(application: Application) : AndroidViewModel(applicat
         _allApps.value = _allApps.value.map {
             if (it.packageName in targetPkgs) it.copy(isEnabled = enabled) else it
         }
+    }
+
+    fun openButtonModeDialog(app: AppInfo) {
+        _editingApp.value = app
+    }
+
+    fun dismissButtonModeDialog() {
+        _editingApp.value = null
+    }
+
+    fun setAppButtonMode(packageName: String, mode: AppButtonMode) {
+        appRepository.setAppButtonMode(packageName, mode)
+        _allApps.value = _allApps.value.map {
+            if (it.packageName == packageName) it.copy(buttonMode = mode) else it
+        }
+        _editingApp.value = null
     }
 }
