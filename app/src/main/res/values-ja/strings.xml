@@ -82,7 +82,7 @@
     <string name="app_selection_disable_all">すべて無効</string>
 
     <!-- Additional UI and notification strings -->
-    <string name="accessibility_service_label">LiveMedia ユーザー補助サービス</string>
+    <string name="accessibility_service_label">LiveMedia QS Detector</string>
     <string name="action_fast_forward">早送り</string>
     <string name="action_next">次へ</string>
     <string name="action_pause">一時停止</string>

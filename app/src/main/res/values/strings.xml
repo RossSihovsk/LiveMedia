@@ -106,7 +106,7 @@
     <string name="setting_hide_on_other_live_update_desc">Hide notification if another app has an active Live Update notification.</string>
 
     <string name="notification_listener_label">Media Live Update Service</string>
-    <string name="accessibility_service_label">LiveMedia Accessibility Service</string>
+    <string name="accessibility_service_label">LiveMedia QS Detector</string>
     <string name="channel_media_live_updates">Media Live Updates</string>
     <string name="unknown_app">Unknown App</string>
     <string name="unknown_title">Unknown Title</string>

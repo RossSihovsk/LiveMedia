@@ -82,7 +82,7 @@
     <string name="app_selection_disable_all">सभी अक्षम करें</string>
 
     <!-- Additional UI and notification strings -->
-    <string name="accessibility_service_label">LiveMedia ऐक्सेसिबिलिटी सेवा</string>
+    <string name="accessibility_service_label">LiveMedia QS Detector</string>
     <string name="action_fast_forward">तेज़ आगे</string>
     <string name="action_next">अगला</string>
     <string name="action_pause">रोकें</string>

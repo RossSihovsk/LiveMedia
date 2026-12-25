@@ -82,7 +82,7 @@
     <string name="action_output">Output</string>
 
     <!-- Additional UI and notification strings -->
-    <string name="accessibility_service_label">Layanan Aksesibilitas LiveMedia</string>
+    <string name="accessibility_service_label">LiveMedia QS Detector</string>
     <string name="action_fast_forward">Maju cepat</string>
     <string name="action_next">Berikutnya</string>
     <string name="action_pause">Jeda</string>

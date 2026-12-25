@@ -82,7 +82,7 @@
     <string name="app_selection_disable_all">全部禁用</string>
 
     <!-- Additional UI and notification strings -->
-    <string name="accessibility_service_label">LiveMedia 无障碍服务</string>
+    <string name="accessibility_service_label">LiveMedia QS Detector</string>
     <string name="action_fast_forward">快进</string>
     <string name="action_next">下一首</string>
     <string name="action_pause">暂停</string>

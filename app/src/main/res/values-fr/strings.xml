@@ -82,7 +82,7 @@
     <string name="app_selection_disable_all">Tout désactiver</string>
 
     <!-- Additional UI and notification strings -->
-    <string name="accessibility_service_label">Service d’accessibilité LiveMedia</string>
+    <string name="accessibility_service_label">LiveMedia QS Detector</string>
     <string name="action_fast_forward">Avance rapide</string>
     <string name="action_next">Suivant</string>
     <string name="action_pause">Pause</string>

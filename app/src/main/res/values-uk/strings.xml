@@ -81,7 +81,7 @@
     <string name="action_output">Вивід</string>
 
     <!-- Additional UI and notification strings -->
-    <string name="accessibility_service_label">Служба доступності LiveMedia</string>
+    <string name="accessibility_service_label">LiveMedia QS Detector</string>
     <string name="action_fast_forward">Перемотати вперед</string>
     <string name="action_next">Наступний</string>
     <string name="action_pause">Пауза</string>
