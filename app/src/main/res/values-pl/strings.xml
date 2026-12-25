@@ -141,5 +141,7 @@
     <string name="app_button_mode_track_skip_desc">Poprzedni | Odtwórz/Pauza | Następny</string>
     <string name="app_button_mode_output_desc">Wyjście audio | Odtwórz/Pauza | Następny</string>
     <string name="dialog_app_buttons_title">Przyciski: %1$s</string>
+    <string name="setting_show_on_lock_screen">Pokaż na ekranie blokady</string>
+    <string name="setting_show_on_lock_screen_desc">Pozostaw powiadomienie widoczne po zablokowaniu, chyba że inna reguła je ukryje.</string>
 </resources>
 

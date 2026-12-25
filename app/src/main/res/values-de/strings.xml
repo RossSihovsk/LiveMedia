@@ -141,5 +141,7 @@
     <string name="app_button_mode_track_skip_desc">Zurück | Wiedergabe/Pause | Weiter</string>
     <string name="app_button_mode_output_desc">Ausgabegerät | Wiedergabe/Pause | Weiter</string>
     <string name="dialog_app_buttons_title">%1$s Tasten</string>
+    <string name="setting_show_on_lock_screen">Auf Sperrbildschirm anzeigen</string>
+    <string name="setting_show_on_lock_screen_desc">Benachrichtigung im gesperrten Zustand sichtbar halten, sofern keine andere Regel sie ausblendet.</string>
 </resources>
 

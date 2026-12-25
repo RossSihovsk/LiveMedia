@@ -141,5 +141,7 @@
     <string name="app_button_mode_track_skip_desc">पिछला | चलाएँ/रोकें | अगला</string>
     <string name="app_button_mode_output_desc">आउटपुट स्विचर | चलाएँ/रोकें | अगला</string>
     <string name="dialog_app_buttons_title">%1$s बटन</string>
+    <string name="setting_show_on_lock_screen">लॉक स्क्रीन पर दिखाएँ</string>
+    <string name="setting_show_on_lock_screen_desc">जब तक कोई अन्य नियम इसे न छिपाए, लॉक होने पर सूचना को दृश्यमान रखें।</string>
 </resources>
 

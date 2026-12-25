@@ -140,5 +140,7 @@
     <string name="app_button_mode_track_skip_desc">Попередній | Відтв./Пауза | Наступний</string>
     <string name="app_button_mode_output_desc">Пристрій виведення | Відтв./Пауза | Наступний</string>
     <string name="dialog_app_buttons_title">Кнопки: %1$s</string>
+    <string name="setting_show_on_lock_screen">Показувати на екрані блокування</string>
+    <string name="setting_show_on_lock_screen_desc">Залишати сповіщення видимим на заблокованому екрані, якщо його не приховує інше правило.</string>
 </resources>
 

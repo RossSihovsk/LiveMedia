@@ -57,7 +57,7 @@ private const val PROGRESS_REFRESH_MS = 1_000L
 private const val PAUSE_DEBOUNCE_MS = 350L
 private const val PAUSE_HIDE_DELAY_MS = 60_000L
 private const val HEADS_UP_COLLAPSE_COOLDOWN_MS = 650L
-private const val CHANNEL_ID = "MediaLiveUpdateChannel"
+private const val CHANNEL_ID = MediaNotificationListenerService.CHANNEL_ID
 
 class NotificationViewModel(
     private val context: Application,
@@ -67,6 +67,9 @@ class NotificationViewModel(
 ) {
     private val logger = Logger("NotificationViewModel")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var sourceUpdateScope = CoroutineScope(
+        SupervisorJob(scope.coroutineContext[Job]) + Dispatchers.Main.immediate
+    )
 
     private val storageHelper = StorageHelper(context)
     private val artCache = AlbumArtCache(context)
@@ -81,6 +84,7 @@ class NotificationViewModel(
     private lateinit var notificationUpdateScheduler: NotificationUpdateScheduler
 
     private var isInitialized = false
+    private var isMediaMonitoringSuspended = false
     private var isQsOpen = false
     private var isHeadsUpOpen = false
     private var headsUpClosedAtElapsedMs = 0L
@@ -107,6 +111,7 @@ class NotificationViewModel(
             return@OnSharedPreferenceChangeListener
         }
 
+        if (reconcileMediaMonitoring()) return@OnSharedPreferenceChangeListener
         syncQsDetectorActivation()
         cachedOtherLiveUpdateActive = if (storageHelper.hideNotificationOnOtherLiveUpdate) {
             hasOtherLiveUpdateNotification()
@@ -129,7 +134,7 @@ class NotificationViewModel(
 
     fun init() {
         if (isInitialized) {
-            mediaStateManager.start()
+            if (!reconcileMediaMonitoring()) mediaStateManager.start()
             return
         }
         isInitialized = true
@@ -138,29 +143,31 @@ class NotificationViewModel(
         lockScreenManager = LockScreenManager(
             context = context,
             deviceLocked = {
+                unlockRefreshJob?.cancel()
                 isQsOpen = false
                 isHeadsUpOpen = false
                 QSStateProvider.updateQsState(false)
                 QSStateProvider.updateHeadsUpState(false)
-                if (!storageHelper.showOnAod) {
-                    logger.info("Device locked & showOnAod=false: cancelling notification")
-                    cancelAndStop()
-                } else {
-                    notificationUpdateScheduler.stop()
+                if (!reconcileMediaMonitoring()) {
+                    cachedOtherLiveUpdateActive = if (storageHelper.hideNotificationOnOtherLiveUpdate) {
+                        hasOtherLiveUpdateNotification()
+                    } else {
+                        false
+                    }
                     mediaStateManager.getUpdatedMusicState()?.let {
                         updateNotification(it, isPeriodicTick = false)
                     }
                 }
             },
-            deviceUnlocked = {
-                logger.info("Device unlocked: refreshing notification")
-                // SCREEN_ON can arrive before Keyguard/PowerManager report the device unlocked.
-                // Retry after that transition and always render the latest session state.
+            screenMayBeUnlocked = {
+                logger.info("Screen may be unlocked: checking media state")
+                // USER_PRESENT can arrive before Keyguard/PowerManager reflect the unlock.
+                // Keep retrying even if the first state check still reports locked.
                 unlockRefreshJob?.cancel()
                 unlockRefreshJob = scope.launch {
-                    repeat(3) { attempt ->
-                        delay(350L)
-                        if (lockScreenManager.isScreenUnlocked()) {
+                    repeat(6) { attempt ->
+                        if (attempt > 0) delay(250L)
+                        if (lockScreenManager.isScreenUnlocked() && !reconcileMediaMonitoring()) {
                             mediaStateManager.maybeUpdateMediaController()
                             val latestState = mediaStateManager.getUpdatedMusicState()
                             logger.info(
@@ -174,7 +181,7 @@ class NotificationViewModel(
                             }
                         }
                     }
-                    logger.info("Unlock media resync skipped: device still locked")
+                    logger.info("Unlock media resync finished without an active media state")
                 }
             }
         )
@@ -267,7 +274,7 @@ class NotificationViewModel(
             false
         }
 
-        mediaStateManager.start()
+        if (!reconcileMediaMonitoring()) mediaStateManager.start()
         syncQsDetectorActivation(hasActiveMedia = mediaStateManager.hasActiveSession())
     }
 
@@ -294,15 +301,17 @@ class NotificationViewModel(
 
     fun onNotificationPosted(sbn: StatusBarNotification?) {
         if (!isInitialized || sbn == null) return
+        if (isMediaMonitoringSuspended || shouldSuspendForLock()) return
         val notification = sbn.notification ?: return
         val isMediaNotif = notification.category == Notification.CATEGORY_TRANSPORT ||
             notification.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true
 
         if (isMediaNotif) {
-            scope.launch {
+            sourceUpdateScope.launch {
                 val actionsChanged = withContext(Dispatchers.IO) {
                     artCache.cacheSourceNotificationInfo(sbn)
                 }
+                if (shouldSuspendForLock()) return@launch
                 val needsSessionCheck = actionsChanged || !mediaStateManager.hasActiveSession()
                 val pushed = if (needsSessionCheck) {
                     mediaStateManager.maybeUpdateMediaController()
@@ -322,6 +331,7 @@ class NotificationViewModel(
 
     fun onSourceNotificationRemoved(packageName: String) {
         if (!isInitialized) return
+        if (isMediaMonitoringSuspended || shouldSuspendForLock()) return
         artCache.clearPackageActions(packageName)
         mediaStateManager.getUpdatedMusicState()?.let { state ->
             if (state.packageName == packageName && !state.isEffectivelyPlaying) {
@@ -342,6 +352,7 @@ class NotificationViewModel(
 
     fun onAnyNotificationChanged() {
         if (!isInitialized) return
+        if (isMediaMonitoringSuspended || shouldSuspendForLock()) return
         if (!storageHelper.hideNotificationOnOtherLiveUpdate) {
             cachedOtherLiveUpdateActive = false
             return
@@ -362,7 +373,34 @@ class NotificationViewModel(
     ) {
         // Keep lightweight Shade/Heads-Up monitoring active whenever media plays so both
         // shade auto-hide AND Heads-Up animation freeze work with zero idle cost.
-        QSStateProvider.setMonitoringNeeded(hasActiveMedia)
+        QSStateProvider.setMonitoringNeeded(hasActiveMedia && !isMediaMonitoringSuspended)
+    }
+
+    private fun shouldSuspendForLock(): Boolean =
+        !storageHelper.showOnAod && !lockScreenManager.isScreenUnlocked()
+
+    /** Suspend app-owned media processing while lock screen notifications are disabled. */
+    private fun reconcileMediaMonitoring(): Boolean {
+        if (shouldSuspendForLock()) {
+            if (!isMediaMonitoringSuspended) {
+                isMediaMonitoringSuspended = true
+                unlockRefreshJob?.cancel()
+                sourceUpdateScope.cancel()
+                mediaStateManager.cleanup()
+                QSStateProvider.setMonitoringNeeded(false)
+                NotificationPreviewState.clear()
+                cancelAndStop()
+            }
+            return true
+        }
+        if (isMediaMonitoringSuspended) {
+            isMediaMonitoringSuspended = false
+            sourceUpdateScope = CoroutineScope(
+                SupervisorJob(scope.coroutineContext[Job]) + Dispatchers.Main.immediate
+            )
+            mediaStateManager.start()
+        }
+        return false
     }
 
     private fun cancelAndStop() {
@@ -390,6 +428,7 @@ class NotificationViewModel(
         isPeriodicTick: Boolean,
         fromPrefsChange: Boolean = false,
     ) {
+        if (reconcileMediaMonitoring()) return
         val prefs = storageHelper.readSnapshot()
         val effectivelyPlaying = musicState.isEffectivelyPlaying
 
@@ -492,6 +531,7 @@ class NotificationViewModel(
             }
             ensureActive()
             if (generation == renderGeneration.get()) {
+                if (reconcileMediaMonitoring()) return@launch
                 if (isPeriodicTick && isInHeadsUpFreeze() && !shouldRefreshProgress(musicState, prefs)) {
                     notificationUpdateScheduler.stop()
                     return@launch
@@ -513,7 +553,7 @@ class NotificationViewModel(
     }
 
     private fun computeNextRefreshDelayMs(state: MusicState, prefs: SettingsSnapshot): Long? {
-        if (!lockScreenManager.isScreenUnlocked()) return null
+        if (!lockScreenManager.isScreenUnlocked() && !prefs.showOnAod) return null
         if (!state.isPlaying) return null
         val progressNeedsRefresh = shouldRefreshProgress(state, prefs)
         if (isInHeadsUpFreeze() && !progressNeedsRefresh) return null

@@ -107,6 +107,7 @@ fun SettingsScreen(
     val hideOnPauseOption = remember { mutableStateOf(storageHelper.hideOnPauseOption) }
     val hideNotificationOnOtherLiveUpdate =
         remember { mutableStateOf(storageHelper.hideNotificationOnOtherLiveUpdate) }
+    val showOnAod = remember { mutableStateOf(storageHelper.showOnAod) }
     var previewSnapshot by remember { mutableStateOf(storageHelper.readSnapshot()) }
     val activeTrack = NotificationPreviewState.track.collectAsState().value
 
@@ -329,13 +330,24 @@ fun SettingsScreen(
             }
 
             SettingToggle(
+                label = stringResource(R.string.setting_show_on_lock_screen),
+                description = stringResource(R.string.setting_show_on_lock_screen_desc),
+                checkedState = showOnAod,
+                onCheckedChange = { isChecked ->
+                    showOnAod.value = isChecked
+                    storageHelper.showOnAod = isChecked
+                }
+            )
+
+            SettingToggle(
                 label = stringResource(R.string.setting_hide_on_other_live_update),
                 description = stringResource(R.string.setting_hide_on_other_live_update_desc),
                 checkedState = hideNotificationOnOtherLiveUpdate,
                 onCheckedChange = { isChecked ->
                     hideNotificationOnOtherLiveUpdate.value = isChecked
                     storageHelper.hideNotificationOnOtherLiveUpdate = isChecked
-                }
+                },
+                showDivider = false
             )
             }
 

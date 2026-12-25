@@ -98,6 +98,10 @@ class MediaNotificationListenerService : NotificationListenerService() {
         vm.onAnyNotificationChanged()
     }
 
+    override fun onNotificationRankingUpdate(rankingMap: RankingMap?) {
+        viewModel?.onAnyNotificationChanged()
+    }
+
     private fun checkOtherLiveUpdateNotification(): Boolean {
         val active = runCatching { activeNotifications }.getOrNull()
         if (active.isNullOrEmpty()) return false
@@ -114,21 +118,24 @@ class MediaNotificationListenerService : NotificationListenerService() {
     }
 
     private fun createNotificationChannel() {
+        notificationManager.deleteNotificationChannel(LEGACY_CHANNEL_ID)
         val channel = NotificationChannel(
             CHANNEL_ID,
             getString(R.string.channel_media_live_updates),
-            NotificationManager.IMPORTANCE_LOW
+            NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
             setShowBadge(false)
             setSound(null, null)
             enableVibration(false)
             enableLights(false)
+            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }
         notificationManager.createNotificationChannel(channel)
     }
 
     companion object {
         private const val NOTIFICATION_ID = 1337
-        private const val CHANNEL_ID = "MediaLiveUpdateChannel"
+        private const val LEGACY_CHANNEL_ID = "MediaLiveUpdateChannel"
+        internal const val CHANNEL_ID = "MediaLiveUpdateChannel_v2"
     }
 }

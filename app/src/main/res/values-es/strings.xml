@@ -141,5 +141,7 @@
     <string name="app_button_mode_track_skip_desc">Anterior | Reproducir/Pausar | Siguiente</string>
     <string name="app_button_mode_output_desc">Salida | Reproducir/Pausar | Siguiente</string>
     <string name="dialog_app_buttons_title">Botones de %1$s</string>
+    <string name="setting_show_on_lock_screen">Mostrar en pantalla de bloqueo</string>
+    <string name="setting_show_on_lock_screen_desc">Mantener la notificación visible con el dispositivo bloqueado salvo que otra regla la oculte.</string>
 </resources>
 

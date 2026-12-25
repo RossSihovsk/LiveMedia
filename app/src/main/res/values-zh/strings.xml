@@ -141,5 +141,7 @@
     <string name="app_button_mode_track_skip_desc">上一曲 | 播放/暂停 | 下一曲</string>
     <string name="app_button_mode_output_desc">输出设备 | 播放/暂停 | 下一曲</string>
     <string name="dialog_app_buttons_title">%1$s 按钮</string>
+    <string name="setting_show_on_lock_screen">在锁屏上显示</string>
+    <string name="setting_show_on_lock_screen_desc">锁屏时保持通知可见（除非被其他规则隐藏）。</string>
 </resources>
 

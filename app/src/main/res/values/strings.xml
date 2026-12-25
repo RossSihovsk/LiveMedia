@@ -104,6 +104,8 @@
     <string name="setting_hide_on_pause_1min_desc">Dismiss notification 1 minute after playback is paused</string>
     <string name="setting_hide_on_other_live_update">Hide on other Live Update</string>
     <string name="setting_hide_on_other_live_update_desc">Hide notification if another app has an active Live Update notification.</string>
+    <string name="setting_show_on_lock_screen">Show on Lock Screen</string>
+    <string name="setting_show_on_lock_screen_desc">Keep notification visible while locked unless hidden by another rule.</string>
 
     <string name="notification_listener_label">Media Live Update Service</string>
     <string name="accessibility_service_label">LiveMedia QS Detector</string>

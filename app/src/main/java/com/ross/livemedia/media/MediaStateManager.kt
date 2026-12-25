@@ -47,6 +47,7 @@ class MediaStateManager(
         }
 
         override fun onSessionDestroyed() {
+            if (!isSessionsListenerRegistered || activeMediaController == null) return
             logger.info("Active media session destroyed, refreshing sessions")
             maybeUpdateMediaController()
         }
@@ -54,7 +55,7 @@ class MediaStateManager(
 
     private val activeSessionsListener =
         MediaSessionManager.OnActiveSessionsChangedListener { controllers ->
-            updateControllersList(controllers.orEmpty())
+            if (isSessionsListenerRegistered) updateControllersList(controllers.orEmpty())
         }
 
     fun start() {

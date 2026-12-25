@@ -141,5 +141,7 @@
     <string name="app_button_mode_track_skip_desc">前へ | 再生/一時停止 | 次へ</string>
     <string name="app_button_mode_output_desc">出力切り替え | 再生/一時停止 | 次へ</string>
     <string name="dialog_app_buttons_title">%1$s のボタン</string>
+    <string name="setting_show_on_lock_screen">ロック画面に表示</string>
+    <string name="setting_show_on_lock_screen_desc">他のルールで非表示にされない限り、ロック中も通知を表示したままにします。</string>
 </resources>
 

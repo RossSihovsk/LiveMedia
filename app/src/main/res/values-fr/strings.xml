@@ -141,5 +141,7 @@
     <string name="app_button_mode_track_skip_desc">Précédent | Lecture/Pause | Suivant</string>
     <string name="app_button_mode_output_desc">Sortie audio | Lecture/Pause | Suivant</string>
     <string name="dialog_app_buttons_title">Boutons pour %1$s</string>
+    <string name="setting_show_on_lock_screen">Afficher sur l’écran verrouillé</string>
+    <string name="setting_show_on_lock_screen_desc">Garder la notification visible lorsque l’appareil est verrouillé, sauf si une autre règle la masque.</string>
 </resources>
 
