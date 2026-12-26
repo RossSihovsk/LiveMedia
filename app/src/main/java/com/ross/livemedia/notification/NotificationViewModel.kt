@@ -558,7 +558,13 @@ class NotificationViewModel(
             artCache.getOrLoadArtwork(musicState)
         } else null
 
-        NotificationPreviewPublisher.publish(musicState, source.name, positionMs, artwork)
+        NotificationPreviewPublisher.publish(
+            state = musicState,
+            providerName = source.name,
+            positionMs = positionMs,
+            artwork = artwork,
+            useDynamicColor = prefs.useDynamicColor,
+        )
 
         if (Build.VERSION.SDK_INT >= 37 && lockScreenMetric) {
             return lockScreenMetricBuilder.build(

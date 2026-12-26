@@ -16,6 +16,7 @@ import com.ross.livemedia.utils.buildBaseBigTextStyle
 import com.ross.livemedia.utils.buildNativeProgressStyle
 import com.ross.livemedia.utils.combineProviderAndTimestamp
 import com.ross.livemedia.utils.provideShortCriticalText
+import com.ross.livemedia.utils.resolveNotificationAccent
 
 internal class StandardNotificationBuilder(
     private val context: Context,
@@ -35,12 +36,7 @@ internal class StandardNotificationBuilder(
         val durationMs = musicState.duration
         // Use only a color extracted from this track's cover. Player notification colors
         // are often unrelated to the artwork and can make the bar/icon visibly disagree.
-        val progressAccentColor = cachedArtwork?.accentColor
-        val accentColor: Int? = if (prefs.useDynamicColor) {
-            progressAccentColor
-        } else {
-            null
-        }
+        val accentColor = resolveNotificationAccent(cachedArtwork?.accentColor, prefs.useDynamicColor)
 
         val effectiveStyle = prefs.notificationStyle
 
@@ -108,7 +104,7 @@ internal class StandardNotificationBuilder(
                             context = context,
                             durationMs = durationMs,
                             positionMs = positionMs,
-                            accentColor = progressAccentColor,
+                            accentColor = accentColor,
                             isIndeterminate = musicState.isLiveStream
                         )
                     )
@@ -155,7 +151,6 @@ internal class StandardNotificationBuilder(
                 prefs = prefs,
                 effectiveActions = effectiveActions,
                 sourceActions = sourceActions,
-                artworkAccentColor = progressAccentColor
             )
         }
 

@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -77,6 +78,11 @@ import com.ross.livemedia.storage.StorageHelper
 import com.ross.livemedia.notification.NotificationPreviewState
 import com.ross.livemedia.notification.NotificationPreviewTrack
 import com.ross.livemedia.utils.formatTime
+import com.ross.livemedia.utils.isNotificationNightMode
+import com.ross.livemedia.utils.notificationFallbackAccent
+import com.ross.livemedia.utils.NOTIFICATION_PROGRESS_UNITS
+import com.ross.livemedia.utils.hasNotificationProgressGap
+import com.ross.livemedia.utils.notificationProgressUnits
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -510,10 +516,12 @@ fun SettingsScreen(
 @Composable
 private fun LivePreviewCard(snapshot: SettingsSnapshot, track: NotificationPreviewTrack?) {
     val isLive = track != null
+    val context = LocalContext.current
+    val isNightMode = isNotificationNightMode(context)
     val accent = when {
         track == null -> Color(0xFFFF4548)
-        track.accentColor != null -> Color(track.accentColor)
-        else -> MaterialTheme.colorScheme.primary
+        snapshot.useDynamicColor && track.accentColor != null -> Color(track.accentColor)
+        else -> Color(notificationFallbackAccent(context, isNightMode))
     }
     val title = track?.title?.takeIf(String::isNotBlank)
         ?: stringResource(R.string.preview_demo_title)
@@ -528,13 +536,12 @@ private fun LivePreviewCard(snapshot: SettingsSnapshot, track: NotificationPrevi
         ?: stringResource(R.string.preview_demo_elapsed)
     val duration = track?.durationMs?.let(::formatTime)
         ?: stringResource(R.string.preview_demo_duration)
-    val progress = if (track != null && track.durationMs > 0) {
-        val durationUnits = (track.durationMs / 1_000L).coerceIn(1L, 86_400L)
-        val positionUnits = (track.positionMs / 1_000L).coerceIn(0L, durationUnits)
-        positionUnits.toFloat() / durationUnits.toFloat()
+    val progressUnits = if (track != null && track.durationMs > 0) {
+        notificationProgressUnits(track.positionMs, track.durationMs)
     } else {
-        0.42f
+        (NOTIFICATION_PROGRESS_UNITS * 0.42f).toInt()
     }
+    val progress = progressUnits.toFloat() / NOTIFICATION_PROGRESS_UNITS
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
@@ -679,33 +686,32 @@ private fun LivePreviewCard(snapshot: SettingsSnapshot, track: NotificationPrevi
                             modifier = Modifier.fillMaxWidth().height(24.dp)
                         ) {
                             val thumbSize = 22.dp
-                            val thumbOffset = (maxWidth - thumbSize).coerceAtLeast(0.dp) * progress
+                            val trackWidth = (maxWidth - thumbSize).coerceAtLeast(0.dp)
+                            val filledWidth = trackWidth * progress
+                            val showGap = hasNotificationProgressGap(progressUnits)
                             Box(
                                 modifier = Modifier
                                     .align(Alignment.CenterStart)
-                                    .fillMaxWidth()
-                                    .padding(horizontal = thumbSize / 2)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(3.dp)
-                                        .background(Color(0xFF34343A), CircleShape)
-                                )
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth(progress)
-                                        .height(5.dp)
-                                        .background(accent, CircleShape)
-                                )
-                            }
+                                    .offset(x = thumbSize / 2 + filledWidth)
+                                    .width((trackWidth - filledWidth).coerceAtLeast(0.dp))
+                                    .height(3.dp)
+                                    .background(Color(0xFF34343A), CircleShape)
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.CenterStart)
+                                    .offset(x = thumbSize / 2)
+                                    .width((filledWidth - if (showGap) 4.dp else 0.dp).coerceAtLeast(0.dp))
+                                    .height(5.dp)
+                                    .background(accent, CircleShape)
+                            )
                             Icon(
                                 painter = androidx.compose.ui.res.painterResource(R.drawable.ic_progress_thumb),
                                 contentDescription = null,
-                                tint = Color.White,
+                                tint = accent,
                                 modifier = Modifier
                                     .align(Alignment.CenterStart)
-                                    .offset(x = thumbOffset)
+                                    .offset(x = filledWidth)
                                     .size(thumbSize)
                             )
                         }
@@ -713,6 +719,7 @@ private fun LivePreviewCard(snapshot: SettingsSnapshot, track: NotificationPrevi
 
                     if (snapshot.showActionButtons) {
                         val previewActions = snapshot.resolveActions(track?.packageName)
+                        val hasPlayPause = previewActions.contains(NotificationActionType.PLAY_PAUSE)
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -720,14 +727,19 @@ private fun LivePreviewCard(snapshot: SettingsSnapshot, track: NotificationPrevi
                         ) {
                             previewActions.forEach { actionType ->
                                 val iconRes = actionIconRes(actionType, isPlaying = track?.isPlaying != false)
-                                if (actionType == NotificationActionType.PLAY_PAUSE) {
+                                val isPrimary = when (actionType) {
+                                    NotificationActionType.PLAY_PAUSE -> true
+                                    NotificationActionType.OUTPUT_SWITCHER -> !hasPlayPause
+                                    else -> false
+                                }
+                                if (isPrimary) {
                                     Button(
                                         onClick = {},
                                         modifier = Modifier.weight(1.35f).height(48.dp),
                                         shape = CircleShape,
                                         colors = ButtonDefaults.buttonColors(
-                                            containerColor = Color(0xFFE4C9BA),
-                                            contentColor = Color(0xFF30241F)
+                                            containerColor = Color.White,
+                                            contentColor = Color(0xFF202020)
                                         )
                                     ) {
                                         Icon(
@@ -759,7 +771,7 @@ private fun PreviewAction(iconRes: Int, modifier: Modifier = Modifier) {
             Icon(
                 painter = androidx.compose.ui.res.painterResource(iconRes),
                 contentDescription = null,
-                tint = Color(0xFFE6E1E5),
+                tint = Color(0xFFE6E6E6),
                 modifier = Modifier.size(22.dp)
             )
         }

@@ -2,9 +2,9 @@ package com.ross.livemedia.utils
 
 import android.app.Notification
 import android.app.PendingIntent
-import android.content.res.Configuration
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.Icon
 import android.media.session.MediaSession
@@ -17,13 +17,24 @@ import java.util.concurrent.ConcurrentHashMap
 
 private val resourceIconCache = ConcurrentHashMap<Int, Icon>()
 
+internal const val NOTIFICATION_PROGRESS_UNITS = 1_000_000
+private const val PROGRESS_GAP_START_UNITS = NOTIFICATION_PROGRESS_UNITS / 10
+
+internal fun notificationProgressUnits(positionMs: Long, durationMs: Long): Int {
+    if (durationMs <= 0L) return 0
+    return ((positionMs.coerceIn(0L, durationMs).toDouble() / durationMs) * NOTIFICATION_PROGRESS_UNITS)
+        .toInt().coerceIn(0, NOTIFICATION_PROGRESS_UNITS)
+}
+
+internal fun hasNotificationProgressGap(units: Int): Boolean =
+    units >= PROGRESS_GAP_START_UNITS && units < NOTIFICATION_PROGRESS_UNITS
+
 private fun cachedResourceIcon(context: Context, @DrawableRes resId: Int): Icon =
     resourceIconCache.getOrPut(resId) { Icon.createWithResource(context, resId) }
 
 /**
  * Native Material 3 Expressive ProgressStyle (Android 16+ / API 36+).
- * Uses setStyledByProgress(true) + a single segment + setProgress(...) so SystemUI
- * handles smooth native animation and theme-adaptive styling automatically.
+ * Lets SystemUI render progress and theme-adaptive styling.
  */
 fun buildNativeProgressStyle(
     context: Context,
@@ -39,23 +50,25 @@ fun buildNativeProgressStyle(
         return style.setProgressIndeterminate(true)
     }
 
-    val totalUnits = (durationMs / 1000L).coerceIn(1L, 86_400L).toInt()
-    val currentUnits = (positionMs / 1000L).coerceIn(0L, totalUnits.toLong()).toInt()
-    val visibleAccentColor = accentColor?.let(::brightenProgressAccent)
-    val isNightMode = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-        Configuration.UI_MODE_NIGHT_YES
+    val currentUnits = notificationProgressUnits(positionMs, durationMs)
+    val isNightMode = isNotificationNightMode(context)
+    val progressAccent = accentColor ?: notificationFallbackAccent(context, isNightMode)
     val trackerIcon = Icon.createWithResource(context, R.drawable.ic_progress_thumb).apply {
-        setTint(if (isNightMode) Color.WHITE else Color.DKGRAY)
+        setTint(progressAccent)
     }
-
-    val segment = Notification.ProgressStyle.Segment(totalUnits).apply {
-        if (visibleAccentColor != null) {
-            setColor(visibleAccentColor)
-        }
+    // Short segments can stretch the initial position. Introduce the native
+    // gap only after the first 10% of playback.
+    val lengths = if (hasNotificationProgressGap(currentUnits)) {
+        listOf(currentUnits, NOTIFICATION_PROGRESS_UNITS - currentUnits)
+    } else {
+        listOf(NOTIFICATION_PROGRESS_UNITS)
+    }
+    val segments = lengths.map { length ->
+        Notification.ProgressStyle.Segment(length).apply { setColor(progressAccent) }
     }
 
     return style
-        .setProgressSegments(listOf(segment))
+        .setProgressSegments(segments)
         .setProgressTrackerIcon(trackerIcon)
         .setProgress(currentUnits)
 }
@@ -67,6 +80,15 @@ internal fun brightenProgressAccent(color: Int): Int {
     hsv[2] = hsv[2].coerceAtLeast(0.94f)
     return Color.HSVToColor(Color.alpha(color), hsv)
 }
+
+internal fun resolveNotificationAccent(artworkAccent: Int?, enabled: Boolean): Int? =
+    artworkAccent?.takeIf { enabled }?.let(::brightenProgressAccent)
+
+internal fun notificationFallbackAccent(context: Context, isNightMode: Boolean): Int =
+    context.getColor(if (isNightMode) android.R.color.system_accent1_200 else android.R.color.system_accent1_600)
+
+internal fun isNotificationNightMode(context: Context): Boolean =
+    (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
 
 fun buildBaseBigTextStyle(): Notification.BigTextStyle = Notification.BigTextStyle()
 
@@ -80,6 +102,7 @@ fun createDirectOutputSwitcherAction(
     sessionToken: MediaSession.Token?,
     requestCode: Int,
     iconOnly: Boolean,
+    primaryEmphasis: Boolean = false,
 ): Notification.Action {
     val intent = Intent(context, OutputSwitcherActivity::class.java).apply {
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
@@ -100,15 +123,15 @@ fun createDirectOutputSwitcherAction(
         title = context.getString(R.string.action_output),
         pendingIntent = pendingIntent,
         iconOnly = iconOnly,
-        primaryEmphasis = false,
-        semanticAction = Notification.Action.SEMANTIC_ACTION_NONE
+        primaryEmphasis = primaryEmphasis,
+        semanticAction = Notification.Action.SEMANTIC_ACTION_NONE,
     )
 }
 
 /**
  * Builds a native Notification.Action using either the player's own trusted PendingIntent
  * (extracted from its MediaStyle notification — 100% reliable on Media3 apps like Qobuz)
- * or our BroadcastReceiver fallback, while applying Android 17+ M3 Expressive
+ * or our BroadcastReceiver fallback, while applying Android 16+ M3 Expressive
  * STYLE_ICON_ONLY, EMPHASIS_PRIMARY/SECONDARY, and semantic action hints.
  */
 fun createNativeMediaAction(
@@ -118,10 +141,9 @@ fun createNativeMediaAction(
     action: String,
     requestCode: Int,
     iconOnly: Boolean,
-    primaryEmphasis: Boolean,
+    primaryEmphasis: Boolean = false,
     directPendingIntent: PendingIntent? = null,
     semanticAction: Int = Notification.Action.SEMANTIC_ACTION_NONE,
-    iconTintColor: Int? = null,
 ): Notification.Action {
     val pendingIntent = directPendingIntent ?: run {
         val intent = Intent(context, MediaActionReceiver::class.java).apply {
@@ -142,7 +164,6 @@ fun createNativeMediaAction(
         iconOnly = iconOnly,
         primaryEmphasis = primaryEmphasis,
         semanticAction = semanticAction,
-        iconTintColor = iconTintColor
     )
 }
 
@@ -154,13 +175,8 @@ private fun buildStyledAction(
     iconOnly: Boolean,
     primaryEmphasis: Boolean,
     semanticAction: Int,
-    iconTintColor: Int? = null,
 ): Notification.Action {
-    val icon = if (iconTintColor == null) {
-        cachedResourceIcon(context, iconRes)
-    } else {
-        Icon.createWithResource(context, iconRes).apply { setTint(brightenProgressAccent(iconTintColor)) }
-    }
+    val icon = cachedResourceIcon(context, iconRes)
     val builder = Notification.Action.Builder(
         icon,
         title,

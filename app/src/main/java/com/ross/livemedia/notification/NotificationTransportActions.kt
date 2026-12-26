@@ -19,17 +19,23 @@ internal class NotificationTransportActions(private val context: Context) {
         prefs: SettingsSnapshot,
         effectiveActions: List<NotificationActionType>,
         sourceActions: SourceMediaActions?,
-        artworkAccentColor: Int?,
     ) {
         val iconOnly = prefs.useIconOnlyActions
+        val hasPlayPause = effectiveActions.contains(NotificationActionType.PLAY_PAUSE)
+
         effectiveActions.forEach { slotAction ->
+            val isPrimary = when (slotAction) {
+                NotificationActionType.PLAY_PAUSE -> true
+                NotificationActionType.OUTPUT_SWITCHER -> !hasPlayPause
+                else -> false
+            }
             addActionForType(
                 builder = builder,
                 actionType = slotAction,
                 state = state,
                 iconOnly = iconOnly,
+                primaryEmphasis = isPrimary,
                 sourceActions = sourceActions,
-                artworkAccentColor = artworkAccentColor
             )
         }
     }
@@ -39,8 +45,8 @@ internal class NotificationTransportActions(private val context: Context) {
         actionType: NotificationActionType,
         state: MusicState,
         iconOnly: Boolean,
+        primaryEmphasis: Boolean,
         sourceActions: SourceMediaActions?,
-        artworkAccentColor: Int?,
     ) {
         when (actionType) {
             NotificationActionType.OUTPUT_SWITCHER -> {
@@ -50,7 +56,8 @@ internal class NotificationTransportActions(private val context: Context) {
                         targetPackage = state.packageName,
                         sessionToken = state.sessionToken,
                         requestCode = MediaStateManager.REQUEST_CODE_MEDIA_OUTPUT,
-                        iconOnly = iconOnly
+                        iconOnly = iconOnly,
+                        primaryEmphasis = primaryEmphasis,
                     )
                 )
             }
@@ -64,8 +71,8 @@ internal class NotificationTransportActions(private val context: Context) {
                             action = MediaStateManager.ACTION_SKIP_TO_PREVIOUS,
                             requestCode = MediaStateManager.REQUEST_CODE_PREVIOUS,
                             iconOnly = iconOnly,
-                            primaryEmphasis = false,
-                            directPendingIntent = sourceActions?.previousIntent
+                            primaryEmphasis = primaryEmphasis,
+                            directPendingIntent = sourceActions?.previousIntent,
                         )
                     )
                 } else if (state.supportsAction(PlaybackState.ACTION_REWIND)) {
@@ -77,8 +84,8 @@ internal class NotificationTransportActions(private val context: Context) {
                             action = MediaStateManager.ACTION_REWIND,
                             requestCode = MediaStateManager.REQUEST_CODE_REWIND,
                             iconOnly = iconOnly,
-                            primaryEmphasis = false,
-                            directPendingIntent = sourceActions?.rewindIntent
+                            primaryEmphasis = primaryEmphasis,
+                            directPendingIntent = sourceActions?.rewindIntent,
                         )
                     )
                 }
@@ -93,9 +100,8 @@ internal class NotificationTransportActions(private val context: Context) {
                         action = MediaStateManager.ACTION_PLAY_PAUSE,
                         requestCode = MediaStateManager.REQUEST_CODE_PLAY_PAUSE,
                         iconOnly = iconOnly,
-                        primaryEmphasis = true,
+                        primaryEmphasis = primaryEmphasis,
                         directPendingIntent = sourceActions?.playPauseIntent,
-                        iconTintColor = artworkAccentColor,
                         semanticAction = if (showPause) {
                             Notification.Action.SEMANTIC_ACTION_PAUSE
                         } else {
@@ -114,8 +120,8 @@ internal class NotificationTransportActions(private val context: Context) {
                             action = MediaStateManager.ACTION_SKIP_TO_NEXT,
                             requestCode = MediaStateManager.REQUEST_CODE_NEXT,
                             iconOnly = iconOnly,
-                            primaryEmphasis = false,
-                            directPendingIntent = sourceActions?.nextIntent
+                            primaryEmphasis = primaryEmphasis,
+                            directPendingIntent = sourceActions?.nextIntent,
                         )
                     )
                 } else if (state.supportsAction(PlaybackState.ACTION_FAST_FORWARD)) {
@@ -127,8 +133,8 @@ internal class NotificationTransportActions(private val context: Context) {
                             action = MediaStateManager.ACTION_FAST_FORWARD,
                             requestCode = MediaStateManager.REQUEST_CODE_FAST_FORWARD,
                             iconOnly = iconOnly,
-                            primaryEmphasis = false,
-                            directPendingIntent = sourceActions?.fastForwardIntent
+                            primaryEmphasis = primaryEmphasis,
+                            directPendingIntent = sourceActions?.fastForwardIntent,
                         )
                     )
                 }
@@ -142,7 +148,7 @@ internal class NotificationTransportActions(private val context: Context) {
                         action = MediaStateManager.ACTION_SEEK_BACKWARD_10,
                         requestCode = MediaStateManager.REQUEST_CODE_SEEK_BACKWARD_10,
                         iconOnly = iconOnly,
-                        primaryEmphasis = false
+                        primaryEmphasis = primaryEmphasis,
                     )
                 )
             }
@@ -155,7 +161,7 @@ internal class NotificationTransportActions(private val context: Context) {
                         action = MediaStateManager.ACTION_SEEK_FORWARD_10,
                         requestCode = MediaStateManager.REQUEST_CODE_SEEK_FORWARD_10,
                         iconOnly = iconOnly,
-                        primaryEmphasis = false
+                        primaryEmphasis = primaryEmphasis,
                     )
                 )
             }

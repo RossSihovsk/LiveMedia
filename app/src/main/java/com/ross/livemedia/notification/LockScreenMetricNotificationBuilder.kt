@@ -12,6 +12,7 @@ import com.ross.livemedia.media.CachedArtwork
 import com.ross.livemedia.media.MusicState
 import com.ross.livemedia.storage.SettingsSnapshot
 import com.ross.livemedia.utils.formatTime
+import com.ross.livemedia.utils.resolveNotificationAccent
 import java.time.Duration
 import java.time.Instant
 import kotlin.math.abs
@@ -31,7 +32,7 @@ internal class LockScreenMetricNotificationBuilder(
         smallIcon: Icon,
         artwork: CachedArtwork?,
     ): BuiltNotification {
-        val accentColor = artwork?.accentColor?.takeIf { prefs.useDynamicColor }
+        val accentColor = resolveNotificationAccent(artwork?.accentColor, prefs.useDynamicColor)
         val header = providerName.takeIf { prefs.showMusicProvider }
         val sourceActions = artCache.getSourceActions(state.packageName)
         val builder = Notification.Builder(context, MediaNotificationListenerService.CHANNEL_ID)
@@ -55,7 +56,6 @@ internal class LockScreenMetricNotificationBuilder(
                 prefs = prefs,
                 effectiveActions = prefs.resolveActions(state.packageName),
                 sourceActions = sourceActions,
-                artworkAccentColor = accentColor,
             )
         }
         if (contentIntent != null) builder.setContentIntent(contentIntent)

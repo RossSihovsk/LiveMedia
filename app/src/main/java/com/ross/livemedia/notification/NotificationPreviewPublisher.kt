@@ -3,7 +3,7 @@ package com.ross.livemedia.notification
 import com.ross.livemedia.media.CachedArtwork
 import com.ross.livemedia.media.MusicProvider
 import com.ross.livemedia.media.MusicState
-import com.ross.livemedia.utils.brightenProgressAccent
+import com.ross.livemedia.utils.resolveNotificationAccent
 
 internal object NotificationPreviewPublisher {
     fun publish(
@@ -11,6 +11,7 @@ internal object NotificationPreviewPublisher {
         providerName: String,
         positionMs: Long,
         artwork: CachedArtwork?,
+        useDynamicColor: Boolean,
     ) {
         val provider = MusicProvider.getByAppNameOrPackage(providerName, state.packageName)
         NotificationPreviewState.publish(
@@ -25,7 +26,7 @@ internal object NotificationPreviewPublisher {
                 durationMs = state.duration,
                 isPlaying = state.isEffectivelyPlaying,
                 albumArt = artwork?.bitmap ?: state.albumArt,
-                accentColor = artwork?.accentColor?.let(::brightenProgressAccent),
+                accentColor = resolveNotificationAccent(artwork?.accentColor, useDynamicColor),
             )
         )
     }
