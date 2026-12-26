@@ -16,6 +16,11 @@ enum class NotificationCardStyle {
     COMPACT
 }
 
+enum class LockScreenNotificationStyle {
+    DEFAULT,
+    METRIC
+}
+
 enum class HideOnPauseOption {
     IMMEDIATELY,
     ONE_MINUTE
@@ -60,6 +65,7 @@ data class SettingsSnapshot(
     val showMusicProvider: Boolean,
     val showTimestamp: Boolean,
     val showOnAod: Boolean,
+    val lockScreenStyle: LockScreenNotificationStyle,
     val hideNotificationOnQsOpen: Boolean,
     val hideNotificationOnOtherLiveUpdate: Boolean,
     val pillContent: PillContent,
@@ -125,6 +131,7 @@ class StorageHelper(context: Context) {
         showMusicProvider = showMusicProvider,
         showTimestamp = showTimestamp,
         showOnAod = showOnAod,
+        lockScreenStyle = lockScreenStyle,
         hideNotificationOnQsOpen = hideNotificationOnQsOpen,
         hideNotificationOnOtherLiveUpdate = hideNotificationOnOtherLiveUpdate,
         pillContent = pillContent,
@@ -250,6 +257,14 @@ class StorageHelper(context: Context) {
         get() = preferences.getBoolean(KEY_SHOW_ON_AOD, false)
         set(value) = preferences.edit { putBoolean(KEY_SHOW_ON_AOD, value) }
 
+    var lockScreenStyle: LockScreenNotificationStyle
+        get() = runCatching {
+            LockScreenNotificationStyle.valueOf(
+                preferences.getString(KEY_LOCK_SCREEN_STYLE, null) ?: LockScreenNotificationStyle.DEFAULT.name
+            )
+        }.getOrDefault(LockScreenNotificationStyle.DEFAULT)
+        set(value) = preferences.edit { putString(KEY_LOCK_SCREEN_STYLE, value.name) }
+
     var hideNotificationOnQsOpen: Boolean
         get() = preferences.getBoolean(KEY_HIDE_NOTIFICATION_ON_QS_OPEN, false)
         set(value) = preferences.edit { putBoolean(KEY_HIDE_NOTIFICATION_ON_QS_OPEN, value) }
@@ -331,6 +346,7 @@ class StorageHelper(context: Context) {
         private const val KEY_SHOW_TIMESTAMP = "show_song_timestamp"
         private const val KEY_SHOW_MUSIC_PROVIDER_NAME = "show_music_provider"
         private const val KEY_SHOW_ON_AOD = "show_on_aod"
+        private const val KEY_LOCK_SCREEN_STYLE = "lock_screen_notification_style"
         private const val KEY_HIDE_NOTIFICATION_ON_QS_OPEN = "hide_notification_on_qs_open"
         private const val KEY_HIDE_NOTIFICATION_ON_OTHER_LIVE_UPDATE = "hide_notification_on_other_live_update"
         private const val KEY_PILL_CONTENT = "pill_content"

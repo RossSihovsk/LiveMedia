@@ -143,5 +143,13 @@
     <string name="dialog_app_buttons_title">Przyciski: %1$s</string>
     <string name="setting_show_on_lock_screen">Pokaż na ekranie blokady</string>
     <string name="setting_show_on_lock_screen_desc">Pozostaw powiadomienie widoczne po zablokowaniu, chyba że inna reguła je ukryje.</string>
+    <string name="metric_duration">Czas trwania</string>
+    <string name="metric_status">Stan</string>
+    <string name="lock_screen_live_stream">Transmisja na żywo</string>
+    <string name="lock_screen_style_default">Domyślny</string>
+    <string name="lock_screen_style_default_desc">Używa zwykłego stylu powiadomień.</string>
+    <string name="lock_screen_style_metric">Styl metryk</string>
+    <string name="lock_screen_style_metric_desc">Wyświetla czas odtwarzania i całkowity czas jako metryki.</string>
+    <string name="lock_screen_style_unavailable">Styl metryk jest niedostępny na tym urządzeniu.</string>
 </resources>
 

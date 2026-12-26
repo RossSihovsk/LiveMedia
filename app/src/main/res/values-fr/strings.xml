@@ -143,5 +143,13 @@
     <string name="dialog_app_buttons_title">Boutons pour %1$s</string>
     <string name="setting_show_on_lock_screen">Afficher sur l’écran verrouillé</string>
     <string name="setting_show_on_lock_screen_desc">Garder la notification visible lorsque l’appareil est verrouillé, sauf si une autre règle la masque.</string>
+    <string name="metric_duration">Durée</string>
+    <string name="metric_status">État</string>
+    <string name="lock_screen_live_stream">Diffusion en direct</string>
+    <string name="lock_screen_style_default">Par défaut</string>
+    <string name="lock_screen_style_default_desc">Utilise le style de notification habituel.</string>
+    <string name="lock_screen_style_metric">Style de métriques</string>
+    <string name="lock_screen_style_metric_desc">Affiche le temps écoulé et la durée totale sous forme de métriques.</string>
+    <string name="lock_screen_style_unavailable">Le style de métriques est indisponible sur cet appareil.</string>
 </resources>
 

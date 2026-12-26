@@ -143,4 +143,12 @@
     <string name="dialog_app_buttons_title">Tombol %1$s</string>
     <string name="setting_show_on_lock_screen">Tampilkan di Layar Kunci</string>
     <string name="setting_show_on_lock_screen_desc">Tetap tampilkan notifikasi saat terkunci kecuali disembunyikan aturan lain.</string>
+    <string name="metric_duration">Durasi</string>
+    <string name="metric_status">Status</string>
+    <string name="lock_screen_live_stream">Siaran langsung</string>
+    <string name="lock_screen_style_default">Default</string>
+    <string name="lock_screen_style_default_desc">Menggunakan gaya notifikasi biasa.</string>
+    <string name="lock_screen_style_metric">Gaya metrik</string>
+    <string name="lock_screen_style_metric_desc">Menampilkan waktu berlalu dan durasi total sebagai metrik.</string>
+    <string name="lock_screen_style_unavailable">Gaya metrik tidak tersedia di perangkat ini.</string>
 </resources>

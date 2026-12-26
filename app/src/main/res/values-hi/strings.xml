@@ -143,5 +143,13 @@
     <string name="dialog_app_buttons_title">%1$s बटन</string>
     <string name="setting_show_on_lock_screen">लॉक स्क्रीन पर दिखाएँ</string>
     <string name="setting_show_on_lock_screen_desc">जब तक कोई अन्य नियम इसे न छिपाए, लॉक होने पर सूचना को दृश्यमान रखें।</string>
+    <string name="metric_duration">अवधि</string>
+    <string name="metric_status">स्थिति</string>
+    <string name="lock_screen_live_stream">लाइव स्ट्रीम</string>
+    <string name="lock_screen_style_default">डिफ़ॉल्ट</string>
+    <string name="lock_screen_style_default_desc">सामान्य सूचना शैली का उपयोग करता है।</string>
+    <string name="lock_screen_style_metric">मेट्रिक शैली</string>
+    <string name="lock_screen_style_metric_desc">बीता हुआ समय और कुल अवधि मेट्रिक के रूप में दिखाता है।</string>
+    <string name="lock_screen_style_unavailable">इस डिवाइस पर मेट्रिक शैली उपलब्ध नहीं है।</string>
 </resources>
 

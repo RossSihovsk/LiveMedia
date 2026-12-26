@@ -143,5 +143,13 @@
     <string name="dialog_app_buttons_title">%1$s のボタン</string>
     <string name="setting_show_on_lock_screen">ロック画面に表示</string>
     <string name="setting_show_on_lock_screen_desc">他のルールで非表示にされない限り、ロック中も通知を表示したままにします。</string>
+    <string name="metric_duration">曲の長さ</string>
+    <string name="metric_status">状態</string>
+    <string name="lock_screen_live_stream">ライブ配信</string>
+    <string name="lock_screen_style_default">デフォルト</string>
+    <string name="lock_screen_style_default_desc">通常の通知スタイルを使用します。</string>
+    <string name="lock_screen_style_metric">メトリックスタイル</string>
+    <string name="lock_screen_style_metric_desc">経過時間と合計時間をメトリックとして表示します。</string>
+    <string name="lock_screen_style_unavailable">この端末ではメトリックスタイルを使用できません。</string>
 </resources>
 

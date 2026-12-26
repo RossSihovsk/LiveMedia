@@ -151,4 +151,12 @@
     <string name="app_button_mode_track_skip_desc">Previous | Play/Pause | Next</string>
     <string name="app_button_mode_output_desc">Output Switcher | Play/Pause | Next</string>
     <string name="dialog_app_buttons_title">%1$s Buttons</string>
+    <string name="metric_duration">Duration</string>
+    <string name="metric_status">Status</string>
+    <string name="lock_screen_live_stream">Live stream</string>
+    <string name="lock_screen_style_default">Default</string>
+    <string name="lock_screen_style_default_desc">Uses the regular notification style.</string>
+    <string name="lock_screen_style_metric">Metric style</string>
+    <string name="lock_screen_style_metric_desc">Shows elapsed time and total duration as metrics.</string>
+    <string name="lock_screen_style_unavailable">Metric style is unavailable on this device.</string>
 </resources>

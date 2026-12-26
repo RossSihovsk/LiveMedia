@@ -1,6 +1,7 @@
 package com.ross.livemedia.ui.screen
 
 import android.content.SharedPreferences
+import android.os.Build
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -68,6 +69,7 @@ import androidx.compose.ui.res.stringResource
 import com.ross.livemedia.R
 import com.ross.livemedia.storage.AppButtonMode
 import com.ross.livemedia.storage.HideOnPauseOption
+import com.ross.livemedia.storage.LockScreenNotificationStyle
 import com.ross.livemedia.storage.NotificationActionType
 import com.ross.livemedia.storage.PillContent
 import com.ross.livemedia.storage.SettingsSnapshot
@@ -108,6 +110,7 @@ fun SettingsScreen(
     val hideNotificationOnOtherLiveUpdate =
         remember { mutableStateOf(storageHelper.hideNotificationOnOtherLiveUpdate) }
     val showOnAod = remember { mutableStateOf(storageHelper.showOnAod) }
+    val lockScreenStyle = remember { mutableStateOf(storageHelper.lockScreenStyle) }
     var previewSnapshot by remember { mutableStateOf(storageHelper.readSnapshot()) }
     val activeTrack = NotificationPreviewState.track.collectAsState().value
 
@@ -336,8 +339,23 @@ fun SettingsScreen(
                 onCheckedChange = { isChecked ->
                     showOnAod.value = isChecked
                     storageHelper.showOnAod = isChecked
-                }
+                },
+                showDivider = !showOnAod.value
             )
+
+            AnimatedVisibility(
+                visible = showOnAod.value,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                LockScreenStyleOptions(
+                    selected = lockScreenStyle.value,
+                    onStyleSelected = { style ->
+                        lockScreenStyle.value = style
+                        storageHelper.lockScreenStyle = style
+                    }
+                )
+            }
 
             SettingToggle(
                 label = stringResource(R.string.setting_hide_on_other_live_update),
@@ -827,11 +845,39 @@ fun SettingToggle(
 }
 
 @Composable
+private fun LockScreenStyleOptions(
+    selected: LockScreenNotificationStyle,
+    onStyleSelected: (LockScreenNotificationStyle) -> Unit,
+) {
+    val supportsMetric = Build.VERSION.SDK_INT >= 37
+    Column {
+        SubOption(
+            label = stringResource(R.string.lock_screen_style_default),
+            description = stringResource(R.string.lock_screen_style_default_desc),
+            selected = !supportsMetric || selected == LockScreenNotificationStyle.DEFAULT,
+            onClick = { onStyleSelected(LockScreenNotificationStyle.DEFAULT) }
+        )
+        SubOption(
+            label = stringResource(R.string.lock_screen_style_metric),
+            description = stringResource(
+                if (supportsMetric) R.string.lock_screen_style_metric_desc
+                else R.string.lock_screen_style_unavailable
+            ),
+            selected = supportsMetric && selected == LockScreenNotificationStyle.METRIC,
+            enabled = supportsMetric,
+            onClick = { onStyleSelected(LockScreenNotificationStyle.METRIC) }
+        )
+        HorizontalDivider(thickness = 1.dp, color = Color(0xFF333333))
+    }
+}
+
+@Composable
 fun SubOption(
     label: String,
     description: String,
     selected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    enabled: Boolean = true
 ) {
     HorizontalDivider(
         modifier = Modifier.padding(horizontal = 0.dp),
@@ -842,7 +888,7 @@ fun SubOption(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .clickable(enabled = enabled, onClick = onClick)
             .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 0.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -853,14 +899,14 @@ fun SubOption(
         ) {
             Text(
                 text = label,
-                color = Color.White,
+                color = if (enabled) Color.White else Color.Gray,
                 fontSize = 16.sp,
                 style = MaterialTheme.typography.titleMedium
             )
             Spacer(modifier = Modifier.padding(top = 2.dp))
             Text(
                 text = description,
-                color = Color(0xFFCCCCCC),
+                color = if (enabled) Color(0xFFCCCCCC) else Color.Gray,
                 fontSize = 14.sp,
                 style = MaterialTheme.typography.bodySmall
             )
@@ -869,6 +915,7 @@ fun SubOption(
         RadioButton(
             selected = selected,
             onClick = onClick,
+            enabled = enabled,
             colors = RadioButtonDefaults.colors(
                 selectedColor = Color.White,
                 unselectedColor = Color(0xFF666666)

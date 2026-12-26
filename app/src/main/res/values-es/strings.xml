@@ -143,5 +143,13 @@
     <string name="dialog_app_buttons_title">Botones de %1$s</string>
     <string name="setting_show_on_lock_screen">Mostrar en pantalla de bloqueo</string>
     <string name="setting_show_on_lock_screen_desc">Mantener la notificación visible con el dispositivo bloqueado salvo que otra regla la oculte.</string>
+    <string name="metric_duration">Duración</string>
+    <string name="metric_status">Estado</string>
+    <string name="lock_screen_live_stream">Transmisión en directo</string>
+    <string name="lock_screen_style_default">Predeterminado</string>
+    <string name="lock_screen_style_default_desc">Usa el estilo de notificación habitual.</string>
+    <string name="lock_screen_style_metric">Estilo de métricas</string>
+    <string name="lock_screen_style_metric_desc">Muestra el tiempo transcurrido y la duración total como métricas.</string>
+    <string name="lock_screen_style_unavailable">El estilo de métricas no está disponible en este dispositivo.</string>
 </resources>
 

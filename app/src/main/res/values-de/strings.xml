@@ -143,5 +143,13 @@
     <string name="dialog_app_buttons_title">%1$s Tasten</string>
     <string name="setting_show_on_lock_screen">Auf Sperrbildschirm anzeigen</string>
     <string name="setting_show_on_lock_screen_desc">Benachrichtigung im gesperrten Zustand sichtbar halten, sofern keine andere Regel sie ausblendet.</string>
+    <string name="metric_duration">Dauer</string>
+    <string name="metric_status">Status</string>
+    <string name="lock_screen_live_stream">Livestream</string>
+    <string name="lock_screen_style_default">Standard</string>
+    <string name="lock_screen_style_default_desc">Verwendet den normalen Benachrichtigungsstil.</string>
+    <string name="lock_screen_style_metric">Metrikstil</string>
+    <string name="lock_screen_style_metric_desc">Zeigt die verstrichene Zeit und die Gesamtdauer als Messwerte an.</string>
+    <string name="lock_screen_style_unavailable">Der Metrikstil ist auf diesem Gerät nicht verfügbar.</string>
 </resources>
 

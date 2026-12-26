@@ -142,5 +142,13 @@
     <string name="dialog_app_buttons_title">Кнопки: %1$s</string>
     <string name="setting_show_on_lock_screen">Показувати на екрані блокування</string>
     <string name="setting_show_on_lock_screen_desc">Залишати сповіщення видимим на заблокованому екрані, якщо його не приховує інше правило.</string>
+    <string name="metric_duration">Тривалість</string>
+    <string name="metric_status">Стан</string>
+    <string name="lock_screen_live_stream">Прямий ефір</string>
+    <string name="lock_screen_style_default">Типовий</string>
+    <string name="lock_screen_style_default_desc">Використовує звичайний стиль сповіщень.</string>
+    <string name="lock_screen_style_metric">Стиль метрик</string>
+    <string name="lock_screen_style_metric_desc">Показує минулий час і загальну тривалість як метрики.</string>
+    <string name="lock_screen_style_unavailable">Стиль метрик недоступний на цьому пристрої.</string>
 </resources>
 

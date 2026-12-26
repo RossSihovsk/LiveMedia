@@ -43,10 +43,12 @@ class LockScreenManager(
     }
 
     fun isScreenUnlocked(): Boolean {
-        return !screenOff && powerManager?.isInteractive != false &&
+        return isScreenInteractive() &&
             (userPresent || (keyguardManager?.isKeyguardLocked != true &&
                 keyguardManager?.isDeviceLocked != true))
     }
+
+    fun isScreenInteractive(): Boolean = !screenOff && powerManager?.isInteractive != false
 
     private inner class LockStateReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {

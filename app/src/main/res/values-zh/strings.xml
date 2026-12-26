@@ -143,5 +143,13 @@
     <string name="dialog_app_buttons_title">%1$s 按钮</string>
     <string name="setting_show_on_lock_screen">在锁屏上显示</string>
     <string name="setting_show_on_lock_screen_desc">锁屏时保持通知可见（除非被其他规则隐藏）。</string>
+    <string name="metric_duration">时长</string>
+    <string name="metric_status">状态</string>
+    <string name="lock_screen_live_stream">直播</string>
+    <string name="lock_screen_style_default">默认</string>
+    <string name="lock_screen_style_default_desc">使用常规通知样式。</string>
+    <string name="lock_screen_style_metric">指标样式</string>
+    <string name="lock_screen_style_metric_desc">以指标形式显示已用时间和总时长。</string>
+    <string name="lock_screen_style_unavailable">此设备不支持指标样式。</string>
 </resources>
 
