@@ -34,13 +34,24 @@ internal object NotificationRefreshPolicy {
         headsUpFrozen: Boolean,
         elapsedSinceTrackStartMs: Long,
     ): Long? {
-        if (!screenInteractive || (!screenUnlocked && !prefs.showOnAod) || !state.isPlaying) return null
+        if ((!screenUnlocked && !prefs.showOnAod) || !state.isPlaying) return null
         val normalSpeed = abs(state.playbackSpeed - 1f) < 0.01f
         if (useLockScreenMetric(prefs, screenUnlocked, supportsMetricStyle)) {
-            return if (state.duration > 0L && !normalSpeed) LOCK_SCREEN_REFRESH_MS else null
+            return if (screenInteractive && state.duration > 0L && !normalSpeed) LOCK_SCREEN_REFRESH_MS else null
         }
 
         val progressNeedsRefresh = shouldRefreshProgress(state, prefs)
+
+        // Screen off / AOD: the Default card only changes when we repost it. Keep the progress
+        // bar and timestamp moving, but skip pill-only updates that aren't visible there.
+        if (!screenInteractive) {
+            return when {
+                progressNeedsRefresh -> PROGRESS_REFRESH_MS
+                prefs.showTimestamp -> TIMESTAMP_REFRESH_MS
+                else -> null
+            }
+        }
+
         if (headsUpFrozen && !progressNeedsRefresh) return null
 
         var delayMs: Long? = null
